@@ -17,7 +17,8 @@
     "migrate:loai-qua": "tsx --env-file-if-exists=.env src/seed/migrate-gift-types.ts",
     "import:qua-tang": "tsx --env-file-if-exists=.env src/seed/import-gift-products.ts",
     "migrate:anh-ve-hosting": "tsx --env-file-if-exists=.env src/seed/migrate-media-local.ts",
-    "copy:db": "tsx --env-file-if-exists=.env src/seed/copy-db.ts"
+    "set:tieu-de-gioi-thieu": "tsx --env-file-if-exists=.env src/seed/set-about-title.ts",
+    "copy:db":"tsx --env-file-if-exists=.env src/seed/copy-db.ts"
   },
   "dependencies": {
     "cloudinary": "2.11.0",
