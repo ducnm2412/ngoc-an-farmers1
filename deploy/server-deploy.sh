@@ -68,6 +68,10 @@ write_wrapper() {
 const fs = require('node:fs')
 const envFile = '$(app_env "$app")'
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile)
+// Passenger tắt app (rảnh lâu, restart) nhưng next-server không tự thoát → thành tiến trình mồ côi (PPID 1),
+// chiếm suất "Number of Processes" của hosting. Thấy mất tiến trình cha thì tự thoát.
+const parentPid = process.ppid
+setInterval(() => { if (process.ppid !== parentPid) process.exit(0) }, 15000).unref()
 require('./current/app.cjs')
 EOF
 }
