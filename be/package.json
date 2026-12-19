@@ -18,7 +18,9 @@
     "import:qua-tang": "tsx --env-file-if-exists=.env src/seed/import-gift-products.ts",
     "migrate:anh-ve-hosting": "tsx --env-file-if-exists=.env src/seed/migrate-media-local.ts",
     "set:tieu-de-gioi-thieu": "tsx --env-file-if-exists=.env src/seed/set-about-title.ts",
-    "copy:db":"tsx --env-file-if-exists=.env src/seed/copy-db.ts"
+    "copy:db":"tsx --env-file-if-exists=.env src/seed/copy-db.ts",
+    "import:thuc-duong": "tsx --env-file-if-exists=.env src/seed/import-thuc-duong.ts",
+    "import:hoa-trai-cay": "tsx --env-file-if-exists=.env src/seed/import-hoa-trai-cay.ts"
   },
   "dependencies": {
     "cloudinary": "2.11.0",

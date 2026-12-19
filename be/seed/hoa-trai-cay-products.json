@@ -1,0 +1,80 @@
+{
+  "_nguon": "Ảnh chụp danh sách sản phẩm khách gửi 19/12/2026 (16 giỏ/tháp hoa trái cây, chỉ có giá). Tên do dev đặt theo hình – TODO(xac-nhan): tên thật, mã, thành phần từng món. Mã NAHTC tạm do dev đặt. Ảnh gốc khách gửi (16 file, thứ tự khớp ảnh chụp); số 12 trùng ảnh và giá với số 9 nên không nhập – TODO(xac-nhan) với khách.",
+  "items": [
+    [
+      "NAHTC1",
+      "Tháp táo đỏ cắm lay ơn",
+      2350000
+    ],
+    [
+      "NAHTC2",
+      "Tháp cam cắm lay ơn",
+      2050000
+    ],
+    [
+      "NAHTC3",
+      "Tháp táo đỏ & lan vũ nữ vàng",
+      3950000
+    ],
+    [
+      "NAHTC4",
+      "Tháp lê & lay ơn đỏ",
+      1350000
+    ],
+    [
+      "NAHTC5",
+      "Tháp táo đỏ & ly hồng",
+      3950000
+    ],
+    [
+      "NAHTC6",
+      "Tháp táo đỏ & cúc vàng cam",
+      3250000
+    ],
+    [
+      "NAHTC7",
+      "Giỏ nho xanh, cam & lê thắt nơ tím",
+      1550000
+    ],
+    [
+      "NAHTC8",
+      "Tháp cam & ly vàng",
+      1650000
+    ],
+    [
+      "NAHTC9",
+      "Giỏ cam, nho xanh & sen trắng",
+      1850000
+    ],
+    [
+      "NAHTC10",
+      "Giỏ táo đỏ & ly hồng thắt nơ",
+      2850000
+    ],
+    [
+      "NAHTC11",
+      "Giỏ trái cây & lan hồ điệp trắng",
+      2150000
+    ],
+    [
+      "NAHTC13",
+      "Giỏ lê & lan vũ nữ vàng",
+      2050000
+    ],
+    [
+      "NAHTC14",
+      "Tháp táo đỏ & ly vàng",
+      3950000
+    ],
+    [
+      "NAHTC15",
+      "Giỏ táo, nho xanh, lê & lay ơn",
+      2250000
+    ],
+    [
+      "NAHTC16",
+      "Giỏ lê & ly vàng thắt nơ tím",
+      1850000
+    ]
+  ]
+}
