@@ -1,7 +1,8 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Spinner } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 
 /** Ô nhập cho các form đăng nhập (form thường + useActionState) */
 export function AuthInput({ name, label, type = 'text', error, autoComplete, defaultValue, hint }: {
@@ -13,12 +14,40 @@ export function AuthInput({ name, label, type = 'text', error, autoComplete, def
   defaultValue?: string
   hint?: string
 }) {
+  const [shown, setShown] = useState(false)
+  const isPassword = type === 'password'
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={name} className="text-sm font-semibold text-earth-deep">
         {label}
       </label>
-      <input id={name} name={name} type={type} required autoComplete={autoComplete} defaultValue={defaultValue} aria-invalid={error ? true : undefined} className="control" />
+      {isPassword ? (
+        <div className="relative">
+          <input
+            id={name}
+            name={name}
+            type={shown ? 'text' : 'password'}
+            required
+            autoComplete={autoComplete}
+            defaultValue={defaultValue}
+            aria-invalid={error ? true : undefined}
+            className="control pr-12 [&::-ms-reveal]:hidden"
+          />
+          {/* Nút con mắt: hiện/ẩn mật khẩu đang gõ */}
+          <button
+            type="button"
+            onClick={() => setShown((v) => !v)}
+            aria-label={shown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+            aria-pressed={shown}
+            aria-controls={name}
+            className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-[10px] text-muted transition-colors hover:text-earth-deep focus-visible:text-earth-deep"
+          >
+            <Icon name={shown ? 'eye-off' : 'eye'} size={20} aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <input id={name} name={name} type={type} required autoComplete={autoComplete} defaultValue={defaultValue} aria-invalid={error ? true : undefined} className="control" />
+      )}
       {hint && !error && <p className="text-[0.8125rem] text-muted">{hint}</p>}
       {error && <p className="text-[0.8125rem] font-medium text-rose-deep">{error}</p>}
     </div>
