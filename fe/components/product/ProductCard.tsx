@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import type { Product } from '@/types'
-import { imageCropStyle } from '@/lib/catalog'
+import { SEASONAL_PRICE_NOTE, hasSeasonalPrice, imageCropStyle } from '@/lib/catalog'
 import { useCatalog } from '@/components/providers/CatalogProvider'
 import { siteConfig } from '@/config/site'
 import { cx, nb, priceText } from '@/lib/format'
@@ -87,6 +87,9 @@ export default function ProductCard({
               </span>
             )}
           </p>
+          {hasSeasonalPrice(p) && (
+            <p className="-mt-2 text-[0.75rem] leading-snug text-alert [text-wrap:pretty] sm:text-[0.8125rem]">{nb(SEASONAL_PRICE_NOTE)}</p>
+          )}
           {p.price !== null ? (
             <AddToCartButton slug={p.slug} name={p.name} compact className="w-full" />
           ) : (

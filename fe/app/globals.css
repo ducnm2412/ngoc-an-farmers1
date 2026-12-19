@@ -16,6 +16,8 @@
   --color-vermilion: #B8462A;
   --color-cta: #B8462A;
   --color-cta-hover: #973820;
+  /* đỏ ghi chú (khách yêu cầu 19/12): chỉ cho dòng "giá thay đổi theo mùa" – chữ, không làm nền; 6.4:1 trên ivory, 6.1:1 trên cream */
+  --color-alert: #B3261E;
   --color-cream: #FBF6EE;
   --color-ivory: #FFFDF9;
   --color-line: #EFE8DC;

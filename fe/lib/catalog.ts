@@ -79,6 +79,16 @@ export const sortProducts = (list: Product[]) => [...list].sort((a, b) => rank(a
 export const imageCropStyle = (p: Pick<Product, 'imageFocus' | 'imageZoom'>): CSSProperties | undefined =>
   p.imageFocus ? { scale: String(p.imageZoom ?? 2.4), transformOrigin: p.imageFocus } : undefined
 
+/** Ghi chú giá theo mùa (khách yêu cầu 19/12, REQUIREMENTS mục 13): hiện chữ đỏ dưới giá trên thẻ và trang chi tiết */
+export const SEASONAL_PRICE_NOTE = 'Giá có thể tăng giảm tùy theo mùa của hoa, trái cây.'
+const SEASONAL_CATEGORIES = new Set<string>(['hoa-tuoi', 'trai-cay-tuoi'])
+const SEASONAL_GIFT_SUBS = new Set<string>(['qua-hoa-trai-cay', 'qua-mam-dang-le'])
+const isSeasonalPlace = (category: string, sub?: string) =>
+  SEASONAL_CATEGORIES.has(category) || (category === 'qua-tang' && !!sub && SEASONAL_GIFT_SUBS.has(sub))
+/** Hoa tươi, Trái cây tươi, Quà tặng › Hoa & trái cây (gồm Mâm dâng lễ) – nhóm chính hoặc nhóm phụ – và có giá */
+export const hasSeasonalPrice = (p: Pick<Product, 'category' | 'sub' | 'alsoIn' | 'price'>) =>
+  p.price !== null && (isSeasonalPlace(p.category, p.sub) || (p.alsoIn ?? []).some((m) => isSeasonalPlace(m.category, m.sub)))
+
 /** Nhãn xuất xứ hiện dưới ảnh (không đè lên ảnh – AGENTS §9) */
 export const originLabel = (p: Product) =>
   p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : p.origin === 'viet' ? 'Hàng Việt' : null

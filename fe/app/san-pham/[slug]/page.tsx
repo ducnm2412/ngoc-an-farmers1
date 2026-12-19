@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { siteConfig } from '@/config/site'
 import { getCatalog } from '@/lib/cms'
 import { metaDescription, pageTitle } from '@/lib/seo'
-import { imageCropStyle, originLabel, sortProducts } from '@/lib/catalog'
+import { SEASONAL_PRICE_NOTE, hasSeasonalPrice, imageCropStyle, originLabel, sortProducts } from '@/lib/catalog'
 import { nb, priceText } from '@/lib/format'
 import { Section } from '@/components/common/Section'
 import { IconZalo } from '@/components/common/Icons'
@@ -245,6 +245,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                   </>
                 )}
               </div>
+              {hasSeasonalPrice(p) && <p className="mt-2 text-[0.9375rem] font-medium text-alert">{nb(SEASONAL_PRICE_NOTE)}</p>}
               {/* Quà tặng: gói theo giá (phí gói chỉ hiển thị ở bảng gói, không cộng vào tạm tính) + người nhận */}
               {isGiftProduct(p) && (gift.pkg || gift.recipients.length > 0) && (
                 <div className="mt-4 space-y-1 text-[0.9375rem] leading-relaxed text-earth-deep">
