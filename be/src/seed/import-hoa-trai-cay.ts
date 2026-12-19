@@ -4,6 +4,7 @@
  * - Dữ liệu: seed/hoa-trai-cay-products.json; ảnh: seed/hoa-trai-cay-images/<MÃ>.webp, ảnh phụ <MÃ>-2.webp… (tối đa 12).
  * - Thiếu ảnh món nào thì dừng, không ghi gì (ảnh là bắt buộc).
  * - Lần đầu (chưa có slug qhtc-*): sao lưu (BACKUP_DIR hoặc thư mục tạm) rồi xóa mọi sản phẩm nhóm chính Quà tặng › Hoa & trái cây (không đụng Mâm dâng lễ).
+ * - Người nhận: mặc định cả 5 nhóm (GIFT_RECIPIENTS); ghi đè bằng phần tử thứ 4 của dòng, vd. ["ban-be","doi-tac"].
  * - Upsert theo slug → chạy lại không tạo bản trùng; ảnh đã tải (theo tên file) không tải lại. Gói quà tự tính theo giá.
  * TODO(xac-nhan): tên, thành phần, dịp của từng món (tên hiện do dev đặt theo hình).
  */
@@ -14,20 +15,22 @@ import { fileURLToPath } from 'url'
 import { closeDb, collections } from '@/lib/db'
 import { revalidateFe } from '@/lib/revalidate'
 import type { Actor } from '@/lib/auth/permissions'
-import { slugify } from '@/lib/shared'
+import { GIFT_RECIPIENTS, slugify } from '@/lib/shared'
 import { uploadMedia } from '@/services/media'
 import { upsertProductBySlug } from '@/services/products'
-import { suggestRecipients } from '@/lib/giftClassify'
 
 const ACTOR: Actor = { id: 'seed', name: 'Nhập liệu ban đầu', email: '', role: 'admin', access: [] }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const imgDir = path.join(root, 'seed/hoa-trai-cay-images')
 const SUB = 'qua-hoa-trai-cay'
-const OCCASIONS = ['chuc-mung']
+// Dịp (khách yêu cầu 19/12): Chúc mừng, Sinh nhật, 20/11, 8/3
+const OCCASIONS = ['chuc-mung', 'sinh-nhat', '20-11', '8-3']
+// Giỏ/tháp hoa trái cây hợp tặng mọi người nhận (khách yêu cầu 19/12); món nào khác thì ghi cột thứ 4 trong JSON
+const ALL_RECIPIENTS = GIFT_RECIPIENTS.map((r) => r.id)
 
 try {
   const { items } = JSON.parse(fs.readFileSync(path.join(root, 'seed/hoa-trai-cay-products.json'), 'utf8')) as {
-    items: [string, string, number][]
+    items: [string, string, number, string[]?][]
   }
   const files = fs.existsSync(imgDir) ? fs.readdirSync(imgDir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)) : []
   const imagesOf = (code: string) =>
@@ -49,7 +52,7 @@ try {
     console.info(`[hoa-trai-cay] Đã xóa ${r.deletedCount} sản phẩm mẫu (sao lưu: ${backup})`)
   }
 
-  for (const [i, [code, name, price]] of items.entries()) {
+  for (const [i, [code, name, price, recipients]] of items.entries()) {
     const images: string[] = []
     for (const f of imagesOf(code)) {
       const m = await uploadMedia(ACTOR, { data: fs.readFileSync(path.join(imgDir, f)), name: f }, name, `khach:hoa-trai-cay/${f}`)
@@ -60,7 +63,7 @@ try {
       name,
       category: 'qua-tang',
       sub: SUB,
-      recipients: suggestRecipients({ name, occasions: OCCASIONS }, SUB),
+      recipients: recipients ?? ALL_RECIPIENTS,
       occasions: OCCASIONS,
       price,
       unit: name.startsWith('Tháp') ? 'tháp' : 'giỏ',
