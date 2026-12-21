@@ -458,21 +458,18 @@ const demoReplaces = (p: Product) =>
   p.category === 'hoa-tuoi' || p.category === 'trai-cay-tuoi' || (p.category === 'thuc-duong' && !!p.sub) || p.sub === 'cay-xanh'
 
 /**
- * Quà tặng (16/12/2026): nhóm con = loại quà. Món Quà tặng có chữ "mâm" → Mâm dâng lễ, còn lại → Hoa & trái cây;
- * mọi sản phẩm thực dưỡng và cây xanh cũng nằm trong Quà tặng (alsoIn). Sau đó gắn gói theo giá (`goi`).
- * CMS tự làm việc này khi có dữ liệu thật; ở đây chỉ cho bản tĩnh.
+ * Quà tặng, mâm lễ (21/12/2026): nhóm con = loại quà. Món Quà tặng có chữ "mâm" → Mâm lễ, "bó" → Hoa bó, còn lại → Lẵng hoa;
+ * mọi sản phẩm thực dưỡng cũng nằm trong Gói quà thực dưỡng (alsoIn); cây xanh không thuộc Quà tặng. Sau đó gắn gói theo giá (`goi`).
+ * CMS tự làm việc này khi có dữ liệu thật (be/src/lib/giftClassify.ts); ở đây chỉ cho bản tĩnh.
  */
-/** Cây xanh để bàn / trong phòng – cùng luật với be/src/lib/giftClassify.ts (classifyPlant) */
-const ROOM_PLANT_RE = /đặt sàn|(?<!\p{L})tầng(?!\p{L})|phòng khách|(?<!\p{L})sảnh(?!\p{L})|sân vườn|hồng lộc|hạnh phúc|(?<!\d)([5-9]|[1-9]\d) (cành|cây)/u
-const plantGiftSub = (p: Product): SubcategoryId =>
-  ROOM_PLANT_RE.test(`${p.name} ${p.short ?? ''}`.normalize('NFC').toLowerCase()) ? 'qua-cay-trong-phong' : 'qua-cay-de-ban'
+const giftTypeOf = (name: string): SubcategoryId =>
+  /mâm/i.test(name) ? 'qua-mam-dang-le' : /(?<!\p{L})bó(?!\p{L})/iu.test(name) ? 'qua-hoa-bo' : 'qua-lang-hoa'
 
 function toGiftModel(p: Product): Product {
-  const giftSub: SubcategoryId | undefined =
-    p.category === 'thuc-duong' ? 'qua-thuc-duong' : p.sub === 'cay-xanh' ? plantGiftSub(p) : undefined
+  const giftSub: SubcategoryId | undefined = p.category === 'thuc-duong' ? 'qua-thuc-duong' : undefined
   const q =
     p.category === GIFT_CATEGORY
-      ? { ...p, sub: (/mâm/i.test(p.name) ? 'qua-mam-dang-le' : 'qua-hoa-trai-cay') as SubcategoryId }
+      ? { ...p, sub: giftTypeOf(p.name) }
       : giftSub && !p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
         ? { ...p, alsoIn: [...(p.alsoIn ?? []), { category: GIFT_CATEGORY, sub: giftSub } as const] }
         : p
@@ -485,7 +482,12 @@ function toGiftModel(p: Product): Product {
  */
 export const products: Product[] = (
   USE_REFERENCE_IMAGES ? [...demoProducts, ...withRefImages.filter((p) => !demoReplaces(p))] : withRefImages
-).map(toGiftModel)
+)
+  // Khách chốt 21/12/2026: Hoa tươi chưa có sản phẩm (sau bán theo bó chưa gói); trái cây tươi bán theo kg
+  .filter((p) => p.category !== 'hoa-tuoi')
+  .map((p) => (p.category === 'trai-cay-tuoi' ? { ...p, unit: 'kg' } : p))
+  .map((p) => ({ ...p, alsoIn: p.category === 'dung-cu-trong-cay' ? p.alsoIn?.filter((m) => m.category !== GIFT_CATEGORY) : p.alsoIn }))
+  .map(toGiftModel)
 
 /**
  * Khối nhóm trang chủ khi bật demo nội bộ: chỉ lấy sản phẩm thật từ 4 file JSON (data/demoProducts.ts);

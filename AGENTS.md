@@ -60,7 +60,7 @@ design-assets/       # bản gốc ảnh tạo sinh (không public)
 - Danh mục, dịp, sản phẩm: nguồn là CMS (`be/`); `data/` là bản tĩnh dự phòng + nguồn seed. UI đọc qua `lib/cms.ts` / `useCatalog()`, không import `data/` trực tiếp.
 
 ## 3. Dữ liệu (bất biến nghiệp vụ)
-- **Đúng 6 nhóm sản phẩm** (chốt lại 09/12/2026: Hoa tươi · Trái cây tươi · Sản phẩm thực dưỡng · Quà tặng · Sản phẩm nhà Ngọc An · Cây xanh – Dụng cụ – Đất trồng), đúng thứ tự, tên và nhóm con như REQUIREMENTS mục 5. Không thêm, bớt, gộp nhóm. Sản phẩm có nhóm con thì đặt `sub` (phải thuộc `subs` của nhóm). Sản phẩm thuộc thêm nhóm khác (vd. cây vừa ở nhóm Cây xanh vừa ở Quà tặng) thì khai báo `alsoIn: [{ category, sub }]`, không nhân bản sản phẩm.
+- **Đúng 6 nhóm sản phẩm** (chốt lại 09/12/2026, nhóm 4 đổi tên 21/12: Hoa tươi · Trái cây tươi · Sản phẩm thực dưỡng · Quà tặng, mâm lễ · Sản phẩm nhà Ngọc An · Cây xanh – Dụng cụ – Đất trồng), đúng thứ tự, tên và nhóm con như REQUIREMENTS mục 5. Không thêm, bớt, gộp nhóm. Sản phẩm có nhóm con thì đặt `sub` (phải thuộc `subs` của nhóm). Sản phẩm thuộc thêm nhóm khác (vd. món thực dưỡng vừa ở nhóm Thực dưỡng vừa ở Quà tặng › Gói quà thực dưỡng) thì khai báo `alsoIn: [{ category, sub }]`, không nhân bản sản phẩm.
 - Kiểu sản phẩm tối thiểu:
   ```ts
   type Product = {

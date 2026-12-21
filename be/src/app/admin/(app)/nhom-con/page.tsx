@@ -23,7 +23,7 @@ export default async function SubcategoriesPage() {
   const groups = cats.map((c) => ({
     slug: c.slug,
     name: c.name,
-    subs: subs.filter((s) => s.category === c.slug).map((s) => ({ slug: s.slug, name: s.name, category: s.category, parent: s.parent ?? '', order: s.order, used: n.get(s.slug) ?? 0 })),
+    subs: subs.filter((s) => s.category === c.slug).map((s) => ({ slug: s.slug, name: s.name, category: s.category, parent: s.parent ?? '', order: s.order, hot: !!s.hot, used: n.get(s.slug) ?? 0 })),
   }))
   return (
     <>

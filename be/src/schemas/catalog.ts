@@ -21,6 +21,8 @@ export const subcategorySchema = z.object({
   /** Nhóm con cha (cùng nhóm, chỉ 1 cấp) – vd. Mâm dâng lễ thuộc Hoa & trái cây */
   parent: slugString.optional().or(z.literal('')).transform((v) => v || undefined),
   order,
+  /** Nhãn HOT trên web */
+  hot: z.boolean().default(false),
 })
 
 export const occasionSchema = z.object({

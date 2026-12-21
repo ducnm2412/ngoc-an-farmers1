@@ -22,7 +22,7 @@ import { upsertProductBySlug } from '@/services/products'
 const ACTOR: Actor = { id: 'seed', name: 'Nhập liệu ban đầu', email: '', role: 'admin', access: [] }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const imgDir = path.join(root, 'seed/hoa-trai-cay-images')
-const SUB = 'qua-hoa-trai-cay'
+const SUB = 'qua-lang-hoa' // 21/12/2026: giỏ/tháp hoa trái cây thuộc Lẵng hoa
 // Dịp (khách yêu cầu 19/12): Chúc mừng, Sinh nhật, 20/11, 8/3
 const OCCASIONS = ['chuc-mung', 'sinh-nhat', '20-11', '8-3']
 // Giỏ/tháp hoa trái cây hợp tặng mọi người nhận (khách yêu cầu 19/12); món nào khác thì ghi cột thứ 4 trong JSON

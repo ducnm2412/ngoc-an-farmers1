@@ -1,18 +1,18 @@
 import { ObjectId, type Filter } from 'mongodb'
 import { collections } from '@/lib/db'
 import { revalidateFe } from '@/lib/revalidate'
-import { classifyGiftType, classifyPlant, suggestRecipients } from '@/lib/giftClassify'
+import { classifyGiftType, suggestRecipients } from '@/lib/giftClassify'
 import { GIFT_CATEGORY, GIFT_TYPES, giftPackageFor, isGiftProduct, type GiftRecipientId } from '@/lib/shared'
 import type { ProductDoc } from '@/lib/types'
 
 /**
- * Chuyển nhóm Quà tặng sang mô hình 3 trục (16/12/2026): loại quà = nhóm con, gói = trường `goi` theo giá,
- * dành tặng = `recipients`. Chạy lại nhiều lần vẫn an toàn (lần sau không đổi gì).
- * 1. Tạo/cập nhật 4 nhóm con loại quà (GIFT_TYPES, Mâm dâng lễ nằm dưới Hoa & trái cây).
+ * Đưa nhóm Quà tặng về mô hình 3 trục: loại quà = nhóm con, gói = trường `goi` theo giá,
+ * dành tặng = `recipients`. Chạy lại nhiều lần vẫn an toàn (lần sau không đổi gì). Bộ loại quà hiện hành: 21/12/2026.
+ * 1. Tạo/cập nhật 4 nhóm con loại quà (GIFT_TYPES: tên, thứ tự, cờ HOT; không nhóm cha).
  * 2. Sản phẩm nhóm chính Quà tặng: nhóm con theo classifyGiftType (đã là loại quà mới thì giữ), `goi` theo giá,
  *    `recipients` theo gợi ý (không ghi đè danh sách đã có).
- * 3. Mọi sản phẩm thực dưỡng và cây xanh (dung-cu-trong-cay/cay-xanh): thêm nhóm phụ Quà tặng nếu chưa có;
- *    sản phẩm khác đã có nhóm phụ Quà tặng: chuyển nhóm con gói cũ sang loại quà. Đặt `goi`.
+ * 3. Mọi sản phẩm thực dưỡng: thêm nhóm phụ Quà tặng › Gói quà thực dưỡng nếu chưa có; cây xanh và dụng cụ trồng
+ *    (dung-cu-trong-cay): gỡ khỏi Quà tặng (21/12); sản phẩm khác đã có nhóm phụ Quà tặng: loại quà cũ → loại mới. Đặt `goi`.
  * 4. Xóa nhóm con cũ của Quà tặng (4 gói + mọi nhóm con không còn dùng) – chỉ khi không sản phẩm nào còn tham chiếu.
  * 5. apply: báo fe làm mới catalog.
  */
@@ -55,14 +55,17 @@ function planProduct(p: ProductDoc): Plan {
       recipients = s.length ? s : undefined
     } else rule += '; giữ người nhận đã có'
   } else {
-    const fallback =
-      p.category === 'thuc-duong' ? 'qua-thuc-duong' : p.category === 'dung-cu-trong-cay' && p.sub === 'cay-xanh' ? classifyPlant(p).sub : classifyGiftType(p).sub
+    const fallback = p.category === 'thuc-duong' ? 'qua-thuc-duong' : classifyGiftType(p).sub
     const i = alsoIn.findIndex((m) => m.category === GIFT_CATEGORY)
     oldSub = i < 0 ? '(chưa ở Quà tặng)' : `alsoIn:${alsoIn[i].sub ?? ''}`
-    const mustBeGift = p.category === 'thuc-duong' || (p.category === 'dung-cu-trong-cay' && p.sub === 'cay-xanh')
-    if (i >= 0) {
-      // Nhóm cha "Cây xanh" chia 2 nhóm con (16/12) → cây đang ở nhóm cha được xếp lại vào nhóm con
-      if (!alsoIn[i].sub || !TYPE_SLUGS.has(alsoIn[i].sub) || alsoIn[i].sub === 'qua-cay-xanh') {
+    const mustBeGift = p.category === 'thuc-duong'
+    // Cây xanh, dụng cụ trồng không còn thuộc Quà tặng (khách chốt 21/12/2026)
+    const neverGift = p.category === 'dung-cu-trong-cay'
+    if (i >= 0 && neverGift) {
+      alsoIn = alsoIn.filter((m) => m.category !== GIFT_CATEGORY)
+      rule = 'gỡ khỏi Quà tặng'
+    } else if (i >= 0) {
+      if (!alsoIn[i].sub || !TYPE_SLUGS.has(alsoIn[i].sub)) {
         alsoIn[i] = { category: GIFT_CATEGORY, sub: fallback }
         rule = `nhóm phụ: ${fallback}`
       } else rule = 'nhóm phụ: giữ loại quà đã chọn'
@@ -101,14 +104,14 @@ export async function migrateGiftTypes(opts: { apply?: boolean; log?: (m: string
   let subsUpserted = 0
   for (const t of GIFT_TYPES) {
     const cur = await subcategories.findOne({ slug: t.slug })
-    const parent = 'parent' in t ? t.parent : undefined
-    if (cur && cur.category === GIFT_CATEGORY && cur.name === t.name && cur.order === t.order && cur.parent === parent) continue
+    const hot = 'hot' in t && t.hot
+    if (cur && cur.category === GIFT_CATEGORY && cur.name === t.name && cur.order === t.order && !cur.parent && !!cur.hot === hot) continue
     subsUpserted++
     if (!apply) continue
-    const set = { name: t.name, category: GIFT_CATEGORY, order: t.order, updatedAt: now }
+    const set = { name: t.name, category: GIFT_CATEGORY, order: t.order, updatedAt: now, ...(hot ? { hot: true } : {}) }
     await subcategories.updateOne(
       { slug: t.slug },
-      parent ? { $set: { ...set, parent }, $setOnInsert: { _id: new ObjectId() } } : { $set: set, $unset: { parent: '' }, $setOnInsert: { _id: new ObjectId() } },
+      { $set: set, $unset: hot ? { parent: '' } : { parent: '', hot: '' }, $setOnInsert: { _id: new ObjectId() } },
       { upsert: true },
     )
   }
@@ -119,7 +122,6 @@ export async function migrateGiftTypes(opts: { apply?: boolean; log?: (m: string
       { category: GIFT_CATEGORY },
       { 'alsoIn.category': GIFT_CATEGORY },
       { category: 'thuc-duong' },
-      { category: 'dung-cu-trong-cay', sub: 'cay-xanh' },
       { goi: { $exists: true } },
       { 'recipients.0': { $exists: true } },
     ],

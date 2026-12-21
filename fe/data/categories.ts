@@ -6,7 +6,9 @@ const baseCategories: Category[] = [
   {
     id: 'hoa-tuoi',
     name: 'Hoa tươi',
-    hint: 'Bó hoa, hoa theo dịp, hoa cúng lễ',
+    hint: 'Hoa tươi bán theo bó chưa gói – sắp có',
+    // Khách chốt 21/12/2026: chưa có ảnh, sau này bán theo bó chưa gói → nhóm chưa có sản phẩm
+    note: 'Sắp có: Ngọc An sẽ bán hoa tươi theo bó chưa gói',
     slogan: 'yeuThuong',
     image: '/images/photos/flower-bouquet.webp',
     icon: 'flowers',
@@ -20,6 +22,7 @@ const baseCategories: Category[] = [
     id: 'trai-cay-tuoi',
     name: 'Trái cây tươi',
     hint: 'Trái Việt chọn lọc, hàng nhập chính ngạch',
+    note: 'Trái cây tươi bán theo kg',
     slogan: 'tuoiMoi',
     image: '/images/photos/fruit-fresh.webp',
     icon: 'fruit',
@@ -48,20 +51,18 @@ const baseCategories: Category[] = [
   },
   {
     id: 'qua-tang',
-    name: 'Quà tặng',
-    hint: 'Giỏ quà, mâm lễ hoa – trái cây',
+    name: 'Quà tặng, mâm lễ',
+    hint: 'Gói quà thực dưỡng, hoa bó, lẵng hoa, mâm lễ',
     slogan: 'leNghi',
     image: '/images/photos/mam-ngu-qua.webp',
     icon: 'gifts',
-    // Loại quà (khách yêu cầu 16/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts),
-    // người nhận là `recipients` (config/giftRecipients.ts). Thực dưỡng, cây xanh vào đây qua alsoIn (data/products.ts).
+    // Loại quà, đúng 4 nhóm con (khách chốt 21/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts),
+    // người nhận là `recipients` (config/giftRecipients.ts). Thực dưỡng vào Gói quà thực dưỡng qua alsoIn (data/products.ts).
     subs: [
-      { id: 'qua-hoa-trai-cay', name: 'Hoa & trái cây' },
-      { id: 'qua-mam-dang-le', name: 'Mâm dâng lễ', parent: 'qua-hoa-trai-cay' },
-      { id: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng' },
-      { id: 'qua-cay-xanh', name: 'Cây xanh' },
-      { id: 'qua-cay-de-ban', name: 'Cây xanh để bàn', parent: 'qua-cay-xanh' },
-      { id: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', parent: 'qua-cay-xanh' },
+      { id: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', hot: true },
+      { id: 'qua-hoa-bo', name: 'Hoa bó' },
+      { id: 'qua-lang-hoa', name: 'Lẵng hoa' },
+      { id: 'qua-mam-dang-le', name: 'Mâm lễ' },
     ],
   },
   {

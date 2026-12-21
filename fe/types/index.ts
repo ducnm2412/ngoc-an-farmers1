@@ -18,13 +18,11 @@ export type SubcategoryId =
   // Trái cây tươi
   | 'trong-nuoc'
   | 'nhap-khau'
-  // Quà tặng: loại quà (16/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts)
-  | 'qua-hoa-trai-cay'
-  | 'qua-mam-dang-le'
+  // Quà tặng, mâm lễ: loại quà (khách chốt 21/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts)
   | 'qua-thuc-duong'
-  | 'qua-cay-xanh'
-  | 'qua-cay-de-ban'
-  | 'qua-cay-trong-phong'
+  | 'qua-hoa-bo'
+  | 'qua-lang-hoa'
+  | 'qua-mam-dang-le'
   // Cây xanh – Dụng cụ – Đất trồng
   | 'cay-xanh'
   | 'dat-trong'
@@ -42,8 +40,10 @@ export type SubcategoryId =
 export type Subcategory = {
   id: SubcategoryId
   name: string
-  /** Nhóm con cha (cùng nhóm, 1 cấp), vd. Mâm dâng lễ nằm dưới Hoa & trái cây. Lọc theo cha gồm cả con. */
+  /** Nhóm con cha (cùng nhóm, 1 cấp). Lọc theo cha gồm cả con. */
   parent?: SubcategoryId
+  /** Gắn nhãn HOT (components/common/HotTag.tsx) – CMS: Nhóm con › "Gắn nhãn HOT trên web" */
+  hot?: boolean
 }
 
 /** 4 gói quà tặng theo giá (REQUIREMENTS 14.13) – chi tiết ở config/giftPackages.ts */

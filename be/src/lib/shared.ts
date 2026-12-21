@@ -73,7 +73,7 @@ export const relId = (v: unknown): string | undefined => {
 
 /**
  * Nhóm Quà tặng (REQUIREMENTS mục 5 + 14.13). Ba trục độc lập:
- * - Loại quà = nhóm con của qua-tang (GIFT_TYPES, có thể có nhóm con cha – vd. Mâm dâng lễ thuộc Hoa & trái cây);
+ * - Loại quà = nhóm con của qua-tang (GIFT_TYPES);
  * - Gói = trường `goi` của sản phẩm, tự tính theo giá (GIFT_PACKAGE_TIERS) để web báo phí gói quà;
  * - Dành tặng = trường `recipients` (GIFT_RECIPIENTS).
  * Gói giữ khớp fe/config/giftPackages.ts. Khoảng: từ `from` (gồm) đến dưới mức kế tiếp.
@@ -101,15 +101,16 @@ export const giftPackageName = (slug: string | undefined) => GIFT_PACKAGE_TIERS.
 export const isGiftProduct = (p: { category: string; alsoIn?: readonly { category: string }[] | null }) =>
   p.category === GIFT_CATEGORY || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
 
-/** Loại quà = nhóm con của Quà tặng (thứ tự, nhóm cha). Dùng cho seed + migrate:loai-qua. */
+/**
+ * Loại quà = nhóm con của "Quà tặng, mâm lễ" (khách chốt 21/12/2026, REQUIREMENTS mục 5): đúng 4 nhóm con, thứ tự này.
+ * Mâm lễ giữ slug cũ qua-mam-dang-le (link cũ vẫn chạy). Dùng cho seed + migrate:loai-qua / migrate:danh-muc-2112.
+ */
 export const GIFT_TYPES = [
-  { slug: 'qua-hoa-trai-cay', name: 'Hoa & trái cây', order: 1 },
-  { slug: 'qua-mam-dang-le', name: 'Mâm dâng lễ', order: 2, parent: 'qua-hoa-trai-cay' },
-  { slug: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng', order: 3 },
-  { slug: 'qua-cay-xanh', name: 'Cây xanh', order: 4 },
-  { slug: 'qua-cay-de-ban', name: 'Cây xanh để bàn', order: 5, parent: 'qua-cay-xanh' },
-  { slug: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', order: 6, parent: 'qua-cay-xanh' },
-] as const satisfies readonly { slug: string; name: string; order: number; parent?: string }[]
+  { slug: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', order: 1, hot: true },
+  { slug: 'qua-hoa-bo', name: 'Hoa bó', order: 2 },
+  { slug: 'qua-lang-hoa', name: 'Lẵng hoa', order: 3 },
+  { slug: 'qua-mam-dang-le', name: 'Mâm lễ', order: 4 },
+] as const satisfies readonly { slug: string; name: string; order: number; parent?: string; hot?: boolean }[]
 export type GiftTypeSlug = (typeof GIFT_TYPES)[number]['slug']
 
 /** Dành tặng ai. Giữ khớp fe/config/giftRecipients.ts (cùng id, cùng nhãn). */

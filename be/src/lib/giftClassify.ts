@@ -17,6 +17,7 @@ const re = (...parts: string[]) => new RegExp(parts.join('|'), 'u')
 const SOLEMN_OCCASIONS = new Set(['cung-le', 'dam-gio'])
 const NUTRITION_RE = re('nông sản', word('mứt'), word('sấy'), 'mật ong', word('trà'), word('hạt'), word('yến'), word('sâm'), 'thực dưỡng', 'đặc sản')
 const FLOWER_FRUIT_RE = re('trái cây', word('hoa'))
+const BOUQUET_RE = re(word('bó'))
 
 export type GiftTypeMatch = { sub: GiftTypeSlug; rule: string }
 
@@ -26,15 +27,9 @@ export function classifyGiftType(p: GiftLike): GiftTypeMatch {
   if (name.includes('mâm')) return { sub: 'qua-mam-dang-le', rule: 'tên có "mâm"' }
   if (occ.length && occ.every((o) => SOLEMN_OCCASIONS.has(o))) return { sub: 'qua-mam-dang-le', rule: 'chỉ dịp cúng lễ/đám giỗ' }
   if (NUTRITION_RE.test(name) && !FLOWER_FRUIT_RE.test(name)) return { sub: 'qua-thuc-duong', rule: 'tên thực dưỡng' }
-  return { sub: 'qua-hoa-trai-cay', rule: 'mặc định' }
-}
-
-/** Cây xanh: lớn/đặt sàn/nhiều tầng/phòng khách, sảnh, sân vườn, lan từ 5 cành → trong phòng; còn lại → để bàn (khách chốt 16/12/2026) */
-const ROOM_PLANT_RE = re('đặt sàn', word('tầng'), 'phòng khách', word('sảnh'), 'sân vườn', 'hồng lộc', 'hạnh phúc', '(?<!\\d)([5-9]|[1-9]\\d) (cành|cây)')
-
-export function classifyPlant(p: { name: string; short?: string | null }): { sub: 'qua-cay-de-ban' | 'qua-cay-trong-phong'; rule: string } {
-  const text = norm(`${p.name} ${p.short ?? ''}`)
-  return ROOM_PLANT_RE.test(text) ? { sub: 'qua-cay-trong-phong', rule: 'cây trong phòng' } : { sub: 'qua-cay-de-ban', rule: 'cây để bàn' }
+  if (BOUQUET_RE.test(name)) return { sub: 'qua-hoa-bo', rule: 'tên có "bó"' }
+  // Giỏ, tháp, lẵng, hộp hoa / trái cây cắm hoa (21/12/2026)
+  return { sub: 'qua-lang-hoa', rule: 'mặc định' }
 }
 
 const RULES: { id: GiftRecipientId; occasions: string[]; name?: RegExp }[] = [
@@ -45,7 +40,7 @@ const RULES: { id: GiftRecipientId; occasions: string[]; name?: RegExp }[] = [
   { id: 'ban-be', occasions: ['sinh-nhat', 'tot-nghiep'], name: re(word('bạn')) },
 ]
 
-/** Người nhận gợi ý, theo thứ tự GIFT_RECIPIENTS. Mâm dâng lễ: không gợi ý. */
+/** Người nhận gợi ý, theo thứ tự GIFT_RECIPIENTS. Mâm lễ: không gợi ý. */
 export function suggestRecipients(p: GiftLike, sub: string = classifyGiftType(p).sub): GiftRecipientId[] {
   if (sub === 'qua-mam-dang-le') return []
   const name = norm(p.name)

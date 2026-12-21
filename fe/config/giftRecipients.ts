@@ -10,8 +10,8 @@ export const GIFT_RECIPIENTS = [
   { id: 'doi-tac', name: 'Đối tác / doanh nghiệp' },
 ] as const
 
-/** Nhóm con Quà tặng hiện các mục người nhận ngay bên dưới (sidebar /san-pham) – theo mục 2.4 của khách */
-export const GIFT_RECIPIENT_SUB = 'qua-hoa-trai-cay'
+/** Nhóm con Quà tặng hiện các mục người nhận ngay bên dưới (sidebar /san-pham) – Lẵng hoa từ 21/12/2026 (giỏ/tháp hoa trái cây) */
+export const GIFT_RECIPIENT_SUB = 'qua-lang-hoa'
 
 export type GiftRecipientId = (typeof GIFT_RECIPIENTS)[number]['id']
 

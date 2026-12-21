@@ -21,7 +21,7 @@ beforeEach(async () => {
 async function seedGiftTypes() {
   const { subcategories } = await collections()
   await subcategories.insertMany(
-    GIFT_TYPES.map((t) => ({ _id: new ObjectId(), slug: t.slug, name: t.name, category: 'qua-tang', ...('parent' in t ? { parent: t.parent } : {}), order: t.order, updatedAt: new Date() })),
+    GIFT_TYPES.map((t) => ({ _id: new ObjectId(), slug: t.slug, name: t.name, category: 'qua-tang', ...('hot' in t ? { hot: t.hot } : {}), order: t.order, updatedAt: new Date() })),
   )
 }
 
@@ -38,9 +38,9 @@ describe('Quà tặng: gói theo giá (trường goi)', () => {
     expect((await gift('')).goi).toBeUndefined()
 
     const plant = await getProduct(
-      await createProduct(STAFF, productInput(imageId, { category: 'dung-cu-trong-cay', price: 180000, alsoIn: [{ category: 'qua-tang', sub: 'qua-cay-xanh' }] })),
+      await createProduct(STAFF, productInput(imageId, { category: 'dung-cu-trong-cay', price: 180000, alsoIn: [{ category: 'qua-tang', sub: 'qua-lang-hoa' }] })),
     )
-    expect(plant).toMatchObject({ goi: 'goi-tieu-chuan', alsoIn: [{ category: 'qua-tang', sub: 'qua-cay-xanh' }] })
+    expect(plant).toMatchObject({ goi: 'goi-tieu-chuan', alsoIn: [{ category: 'qua-tang', sub: 'qua-lang-hoa' }] })
 
     const flower = await getProduct(await createProduct(STAFF, productInput(imageId)))
     expect(flower.goi).toBeUndefined()
@@ -70,20 +70,19 @@ describe('Quà tặng: dành tặng (recipients)', () => {
     expect((await getProduct(gift._id.toHexString())).recipients).toBeUndefined()
   })
 
-  it('API công khai trả goi, recipients (khi có) và parent của nhóm con', async () => {
+  it('API công khai trả goi, recipients (khi có), parent và cờ HOT của nhóm con', async () => {
     await seedGiftTypes()
-    await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ quà', category: 'qua-tang', sub: 'qua-hoa-trai-cay', price: 650000, recipients: ['nguoi-than'] }))
+    await updateSubcategory(ADMIN, 'qua-mam-dang-le', { name: 'Mâm lễ', order: 4, parent: 'qua-lang-hoa' })
+    await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ quà', category: 'qua-tang', sub: 'qua-lang-hoa', price: 650000, recipients: ['nguoi-than'] }))
     const cat = await publicCatalog()
     const gifts = cat.categories.find((c) => c.id === 'qua-tang')
     expect(gifts?.subs).toEqual([
-      { id: 'qua-hoa-trai-cay', name: 'Hoa & trái cây' },
-      { id: 'qua-mam-dang-le', name: 'Mâm dâng lễ', parent: 'qua-hoa-trai-cay' },
-      { id: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng' },
-      { id: 'qua-cay-xanh', name: 'Cây xanh' },
-      { id: 'qua-cay-de-ban', name: 'Cây xanh để bàn', parent: 'qua-cay-xanh' },
-      { id: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', parent: 'qua-cay-xanh' },
+      { id: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', hot: true },
+      { id: 'qua-hoa-bo', name: 'Hoa bó' },
+      { id: 'qua-lang-hoa', name: 'Lẵng hoa' },
+      { id: 'qua-mam-dang-le', name: 'Mâm lễ', parent: 'qua-lang-hoa' },
     ])
-    expect(cat.products.find((p) => p.slug === 'gio-qua')).toMatchObject({ goi: 'goi-pho-thong', recipients: ['nguoi-than'], sub: 'qua-hoa-trai-cay' })
+    expect(cat.products.find((p) => p.slug === 'gio-qua')).toMatchObject({ goi: 'goi-pho-thong', recipients: ['nguoi-than'], sub: 'qua-lang-hoa' })
     expect(cat.products.find((p) => p.slug === 'bo-hong-do')).toBeUndefined()
     await createProduct(ADMIN, productInput(imageId))
     const flower = (await publicCatalog()).products.find((p) => p.slug === 'bo-hong-do')
@@ -116,12 +115,13 @@ describe('Nhóm con cha (1 cấp)', () => {
 
   it('lọc sản phẩm theo nhóm con gồm cả sản phẩm ở nhóm con bên dưới (nhóm chính và nhóm phụ)', async () => {
     await seedGiftTypes()
-    await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ trái cây', category: 'qua-tang', sub: 'qua-hoa-trai-cay' }))
+    await updateSubcategory(ADMIN, 'qua-mam-dang-le', { name: 'Mâm lễ', order: 4, parent: 'qua-lang-hoa' })
+    await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ trái cây', category: 'qua-tang', sub: 'qua-lang-hoa' }))
     await createProduct(ADMIN, productInput(imageId, { name: 'Mâm ngũ quả', category: 'qua-tang', sub: 'qua-mam-dang-le' }))
     await createProduct(ADMIN, productInput(imageId, { name: 'Mâm hoa', category: 'hoa-tuoi', alsoIn: [{ category: 'qua-tang', sub: 'qua-mam-dang-le' }] }))
     await createProduct(ADMIN, productInput(imageId, { name: 'Trà sen', category: 'qua-tang', sub: 'qua-thuc-duong' }))
     const names = async (sub: string) => (await listProducts({ sub })).items.map((p) => p.name).sort()
-    expect(await names('qua-hoa-trai-cay')).toEqual(['Giỏ trái cây', 'Mâm hoa', 'Mâm ngũ quả'])
+    expect(await names('qua-lang-hoa')).toEqual(['Giỏ trái cây', 'Mâm hoa', 'Mâm ngũ quả'])
     expect(await names('qua-mam-dang-le')).toEqual(['Mâm hoa', 'Mâm ngũ quả'])
     expect(await names('qua-thuc-duong')).toEqual(['Trà sen'])
   })
@@ -131,21 +131,24 @@ describe('Gợi ý loại quà và người nhận', () => {
   it('phân loại theo tên và dịp', () => {
     expect(classifyGiftType({ name: 'Mâm ngũ quả Bình An', occasions: ['sinh-nhat'] }).sub).toBe('qua-mam-dang-le')
     expect(classifyGiftType({ name: 'Giỏ lễ Thành Kính', occasions: ['cung-le', 'dam-gio'] }).sub).toBe('qua-mam-dang-le')
-    expect(classifyGiftType({ name: 'Giỏ lễ', occasions: ['cung-le', 'sinh-nhat'] }).sub).toBe('qua-hoa-trai-cay')
+    expect(classifyGiftType({ name: 'Giỏ lễ', occasions: ['cung-le', 'sinh-nhat'] }).sub).toBe('qua-lang-hoa')
     expect(classifyGiftType({ name: 'Hộp quà Nông Sản Việt', occasions: [] }).sub).toBe('qua-thuc-duong')
     expect(classifyGiftType({ name: 'Set mật ong rừng', occasions: [] }).sub).toBe('qua-thuc-duong')
     expect(classifyGiftType({ name: 'Trà sen Tây Hồ', occasions: [] }).sub).toBe('qua-thuc-duong')
-    expect(classifyGiftType({ name: 'Hộp quà trái cây Nơ Đỏ', occasions: [] }).sub).toBe('qua-hoa-trai-cay')
-    expect(classifyGiftType({ name: 'Hộp quà hoa và hạt', occasions: [] }).sub).toBe('qua-hoa-trai-cay')
+    expect(classifyGiftType({ name: 'Hộp quà trái cây Nơ Đỏ', occasions: [] }).sub).toBe('qua-lang-hoa')
+    expect(classifyGiftType({ name: 'Hộp quà hoa và hạt', occasions: [] }).sub).toBe('qua-lang-hoa')
+    expect(classifyGiftType({ name: 'Bó hồng đỏ', occasions: [] }).sub).toBe('qua-hoa-bo')
+    // "bóng" không phải "bó"
+    expect(classifyGiftType({ name: 'Giỏ hoa bóng bay', occasions: [] }).sub).toBe('qua-lang-hoa')
     // "khoai" không bị coi là "hoa"
     expect(classifyGiftType({ name: 'Hộp quà khoai lang sấy', occasions: [] }).sub).toBe('qua-thuc-duong')
     expect(classifyGiftType({ name: 'HỘP QUÀ YẾN SÀO', occasions: [] }).sub).toBe('qua-thuc-duong')
     // Chữ dạng dấu tách rời (NFD) vẫn nhận ra
     expect(classifyGiftType({ name: 'Mâm lễ'.normalize('NFD'), occasions: [] }).sub).toBe('qua-mam-dang-le')
-    expect(classifyGiftType({ name: 'Giỏ trái cây quà biếu', occasions: ['chuc-mung'] })).toEqual({ sub: 'qua-hoa-trai-cay', rule: 'mặc định' })
+    expect(classifyGiftType({ name: 'Giỏ trái cây quà biếu', occasions: ['chuc-mung'] })).toEqual({ sub: 'qua-lang-hoa', rule: 'mặc định' })
   })
 
-  it('gợi ý người nhận theo thứ tự GIFT_RECIPIENTS; mâm dâng lễ không gợi ý', () => {
+  it('gợi ý người nhận theo thứ tự GIFT_RECIPIENTS; mâm lễ không gợi ý', () => {
     expect(suggestRecipients({ name: 'Giỏ trái cây', occasions: ['sinh-nhat', 'chuc-mung'] })).toEqual(['ban-be', 'nguoi-than', 'doi-tac'])
     expect(suggestRecipients({ name: 'Hộp quà tri ân', occasions: [] })).toEqual(['thay-co'])
     expect(suggestRecipients({ name: 'Giỏ quà biếu ba mẹ', occasions: ['20-11'] })).toEqual(['thay-co', 'ba-me'])
@@ -198,7 +201,7 @@ describe('migrate:loai-qua', () => {
   it('mặc định chạy thử: không ghi gì, vẫn có báo cáo', async () => {
     const c = await seedOld()
     const r = await migrateGiftTypes()
-    expect(r).toMatchObject({ apply: false, subcategoriesUpserted: 6, products: 6, changed: 6, removedSubcategories: ['goi-tieu-chuan', 'goi-pho-thong', 'goi-cao-cap', 'goi-vip'] })
+    expect(r).toMatchObject({ apply: false, subcategoriesUpserted: 4, products: 6, changed: 6, removedSubcategories: ['goi-tieu-chuan', 'goi-pho-thong', 'goi-cao-cap', 'goi-vip'] })
     expect((await c.products.findOne({ slug: 'mam' }))?.sub).toBe('goi-pho-thong')
     expect(await c.subcategories.countDocuments({ category: 'qua-tang' })).toBe(4)
     expect(await c.subcategories.findOne({ slug: 'qua-mam-dang-le' })).toBeNull()
@@ -212,28 +215,29 @@ describe('migrate:loai-qua', () => {
     fs.rmSync(file)
   })
 
-  it('--apply: chuyển nhóm con, tính gói, gợi ý người nhận, thêm nhóm phụ, xóa gói cũ; chạy lại không đổi gì', async () => {
+  it('--apply: chuyển nhóm con, tính gói, gợi ý người nhận, thêm nhóm phụ, gỡ cây xanh, xóa gói cũ; chạy lại không đổi gì', async () => {
     const c = await seedOld()
     const r = await migrateGiftTypes({ apply: true })
-    expect(r).toMatchObject({ changed: 6, subcategoriesUpserted: 6 })
+    expect(r).toMatchObject({ changed: 6, subcategoriesUpserted: 4 })
     const get = (slug: string) => c.products.findOne({ slug })
     expect(await get('mam')).toMatchObject({ sub: 'qua-mam-dang-le', goi: 'goi-pho-thong' })
     expect((await get('mam'))?.recipients).toBeUndefined()
-    expect(await get('gio')).toMatchObject({ sub: 'qua-hoa-trai-cay', goi: 'goi-tieu-chuan', recipients: ['ban-be', 'nguoi-than'] })
+    expect(await get('gio')).toMatchObject({ sub: 'qua-lang-hoa', goi: 'goi-tieu-chuan', recipients: ['ban-be', 'nguoi-than'] })
     const hop = await get('hop')
     expect(hop).toMatchObject({ sub: 'qua-thuc-duong', recipients: ['doi-tac'] })
     expect(hop?.goi).toBeUndefined()
     expect(await get('tra')).toMatchObject({ alsoIn: [{ category: 'qua-tang', sub: 'qua-thuc-duong' }], goi: 'goi-tieu-chuan' })
-    expect(await get('cay')).toMatchObject({ sub: 'cay-xanh', alsoIn: [{ category: 'qua-tang', sub: 'qua-cay-de-ban' }], goi: 'goi-vip' })
-    expect(await get('hoa')).toMatchObject({ alsoIn: [{ category: 'qua-tang', sub: 'qua-hoa-trai-cay' }], goi: 'goi-tieu-chuan' })
+    // Cây xanh không còn thuộc Quà tặng (21/12/2026)
+    const cay = await get('cay')
+    expect(cay).toMatchObject({ sub: 'cay-xanh', alsoIn: [] })
+    expect(cay?.goi).toBeUndefined()
+    expect(await get('hoa')).toMatchObject({ alsoIn: [{ category: 'qua-tang', sub: 'qua-hoa-bo' }], goi: 'goi-tieu-chuan' })
     expect((await get('chau'))?.alsoIn).toEqual([])
-    expect((await c.subcategories.find({ category: 'qua-tang' }).sort({ order: 1 }).toArray()).map((s) => [s.slug, s.parent])).toEqual([
-      ['qua-hoa-trai-cay', undefined],
-      ['qua-mam-dang-le', 'qua-hoa-trai-cay'],
-      ['qua-thuc-duong', undefined],
-      ['qua-cay-xanh', undefined],
-      ['qua-cay-de-ban', 'qua-cay-xanh'],
-      ['qua-cay-trong-phong', 'qua-cay-xanh'],
+    expect((await c.subcategories.find({ category: 'qua-tang' }).sort({ order: 1 }).toArray()).map((s) => [s.slug, s.name, s.hot])).toEqual([
+      ['qua-thuc-duong', 'Gói quà thực dưỡng', true],
+      ['qua-hoa-bo', 'Hoa bó', undefined],
+      ['qua-lang-hoa', 'Lẵng hoa', undefined],
+      ['qua-mam-dang-le', 'Mâm lễ', undefined],
     ])
     expect(await migrateGiftTypes({ apply: true })).toMatchObject({ changed: 0, subcategoriesUpserted: 0, removedSubcategories: [] })
   })

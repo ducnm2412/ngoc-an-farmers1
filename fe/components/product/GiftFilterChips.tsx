@@ -7,8 +7,9 @@ import { GIFT_RECIPIENTS } from '@/config/giftRecipients'
 import { filtersHref, type ProductFilters } from '@/lib/productFilters'
 import { cx } from '@/lib/format'
 import { IconCheck } from '@/components/common/Icons'
+import HotTag from '@/components/common/HotTag'
 
-type Chip = { key: string; label: string; next: ProductFilters; active: boolean }
+type Chip = { key: string; label: string; next: ProductFilters; active: boolean; hot?: boolean }
 
 const CHIP =
   'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[0.875rem] font-medium transition-colors duration-300 ease-[var(--ease-nature)]'
@@ -20,7 +21,7 @@ function ChipRow({ title, chips }: { title: string; chips: Chip[] }) {
       {/* Cuộn ngang trên màn hẹp, không xuống nhiều dòng */}
       <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
         {chips.map((c) => (
-          <li key={c.key} className="flex">
+          <li key={c.key} className="flex shrink-0">
             <Link
               href={filtersHref(c.next)}
               scroll={false}
@@ -34,6 +35,7 @@ function ChipRow({ title, chips }: { title: string; chips: Chip[] }) {
             >
               {c.active && <IconCheck className="h-4 w-4" aria-hidden />}
               {c.label}
+              {c.hot && <HotTag />}
             </Link>
           </li>
         ))}
@@ -56,7 +58,7 @@ export default function GiftFilterChips({ filters: f }: { filters: ProductFilter
     .flatMap((s) => [s, ...subs.filter((x) => x.parent === s.id)])
   const typeChips: Chip[] = [
     { key: 'all', label: 'Mọi loại quà', next: { ...f, loai: null }, active: !f.loai },
-    ...ordered.map((s) => ({ key: s.id, label: s.name, next: { ...f, loai: s.id }, active: f.loai === s.id })),
+    ...ordered.map((s) => ({ key: s.id, label: s.name, hot: s.hot, next: { ...f, loai: s.id }, active: f.loai === s.id })),
   ]
   const hasRecipients = products.some((p) => p.recipients?.length)
   const recipientChips: Chip[] = [

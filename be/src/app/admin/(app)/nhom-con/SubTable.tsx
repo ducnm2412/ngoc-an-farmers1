@@ -6,7 +6,7 @@ import { useConfirm } from '@/components/ui/Confirm'
 import { useSave } from '@/components/ui/useSave'
 import { createSubAction, deleteSubAction, updateSubAction } from './actions'
 
-type Sub = { slug: string; name: string; category: string; parent: string; order: number; used: number }
+type Sub = { slug: string; name: string; category: string; parent: string; order: number; hot: boolean; used: number }
 
 /** Nhóm con có thể làm cha: cùng nhóm, chưa nằm dưới nhóm con khác (chỉ 1 cấp) */
 const parentOptions = (subs: Sub[], self?: string) => subs.filter((x) => !x.parent && x.slug !== self)
@@ -31,12 +31,13 @@ function Row({ s, siblings }: { s: Sub; siblings: Sub[] }) {
   const [name, setName] = useState(s.name)
   const [order, setOrder] = useState(String(s.order))
   const [parent, setParent] = useState(s.parent)
+  const [hot, setHot] = useState(s.hot)
   // Nhóm con đang có nhóm con bên dưới thì không đặt cha được (chỉ 1 cấp)
   const hasChildren = siblings.some((x) => x.parent === s.slug)
   const { pending, errors, save } = useSave()
   const del = useSave()
   const confirm = useConfirm()
-  const dirty = name !== s.name || order !== String(s.order) || parent !== s.parent
+  const dirty = name !== s.name || order !== String(s.order) || parent !== s.parent || hot !== s.hot
   return (
     <li className={`grid grid-cols-[1fr_5rem] items-start gap-2 border-t border-line py-3 first:border-t-0 sm:grid-cols-[1fr_6rem_auto] ${s.parent ? 'pl-5' : ''}`}>
       <div>
@@ -45,6 +46,10 @@ function Row({ s, siblings }: { s: Sub; siblings: Sub[] }) {
           {s.slug} · {s.used} sản phẩm
         </p>
         {errors.name && <p className="text-[0.8125rem] text-rose-deep">{errors.name}</p>}
+        <label className="mt-2 flex min-h-10 items-center gap-2 text-sm">
+          <input type="checkbox" checked={hot} onChange={(e) => setHot(e.target.checked)} className="size-4 accent-earth" />
+          Gắn nhãn HOT trên web
+        </label>
         {!hasChildren && parentOptions(siblings, s.slug).length > 0 && (
           <div className="mt-2">
             <ParentSelect label={`Nhóm con cha của ${s.name}`} value={parent} onChange={setParent} options={parentOptions(siblings, s.slug)} error={errors.parent} />
@@ -53,7 +58,7 @@ function Row({ s, siblings }: { s: Sub; siblings: Sub[] }) {
       </div>
       <input className="control" aria-label="Thứ tự" inputMode="numeric" value={order} onChange={(e) => setOrder(e.target.value.replace(/\D/g, ''))} />
       <div className="col-span-2 flex gap-1 sm:col-span-1">
-        <Button size="sm" variant="earth" disabled={!dirty} loading={pending} onClick={() => save(() => updateSubAction(s.slug, { name, order, parent }))}>
+        <Button size="sm" variant="earth" disabled={!dirty} loading={pending} onClick={() => save(() => updateSubAction(s.slug, { name, order, parent, hot }))}>
           Lưu
         </Button>
         <IconButton
@@ -113,7 +118,7 @@ export function SubTable({ groups }: { groups: { slug: string; name: string; sub
           {g.subs.length ? (
             <ul>
               {g.subs.map((s) => (
-                <Row key={`${s.slug}-${s.name}-${s.order}-${s.parent}`} s={s} siblings={g.subs} />
+                <Row key={`${s.slug}-${s.name}-${s.order}-${s.parent}-${s.hot}`} s={s} siblings={g.subs} />
               ))}
             </ul>
           ) : (

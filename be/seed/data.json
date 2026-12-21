@@ -3,14 +3,15 @@
     {
       "slug": "hoa-tuoi",
       "name": "Hoa tươi",
-      "hint": "Bó hoa, hoa theo dịp, hoa cúng lễ",
+      "hint": "Hoa tươi bán theo bó chưa gói – sắp có",
       "slogan": "yeuThuong",
       "icon": "flowers",
       "order": 1,
       "image": {
         "src": "/images/photos/flower-bouquet.webp",
         "alt": "Ảnh nhóm Hoa tươi"
-      }
+      },
+      "note": "Sắp có: Ngọc An sẽ bán hoa tươi theo bó chưa gói"
     },
     {
       "slug": "trai-cay-tuoi",
@@ -22,7 +23,8 @@
       "image": {
         "src": "/images/photos/fruit-fresh.webp",
         "alt": "Ảnh nhóm Trái cây tươi"
-      }
+      },
+      "note": "Trái cây tươi bán theo kg"
     },
     {
       "slug": "thuc-duong",
@@ -38,8 +40,8 @@
     },
     {
       "slug": "qua-tang",
-      "name": "Quà tặng",
-      "hint": "Giỏ quà, mâm lễ hoa – trái cây",
+      "name": "Quà tặng, mâm lễ",
+      "hint": "Gói quà thực dưỡng, hoa bó, lẵng hoa, mâm lễ",
       "slogan": "leNghi",
       "icon": "gifts",
       "order": 4,
@@ -172,43 +174,29 @@
       "order": 4
     },
     {
-      "slug": "qua-hoa-trai-cay",
-      "name": "Hoa & trái cây",
+      "slug": "qua-thuc-duong",
+      "name": "Gói quà thực dưỡng",
       "category": "qua-tang",
-      "order": 1
+      "order": 1,
+      "hot": true
     },
     {
-      "slug": "qua-mam-dang-le",
-      "name": "Mâm dâng lễ",
+      "slug": "qua-hoa-bo",
+      "name": "Hoa bó",
       "category": "qua-tang",
-      "parent": "qua-hoa-trai-cay",
       "order": 2
     },
     {
-      "slug": "qua-thuc-duong",
-      "name": "Sản phẩm thực dưỡng",
+      "slug": "qua-lang-hoa",
+      "name": "Lẵng hoa",
       "category": "qua-tang",
       "order": 3
     },
     {
-      "slug": "qua-cay-xanh",
-      "name": "Cây xanh",
+      "slug": "qua-mam-dang-le",
+      "name": "Mâm lễ",
       "category": "qua-tang",
       "order": 4
-    },
-    {
-      "slug": "qua-cay-de-ban",
-      "name": "Cây xanh để bàn",
-      "category": "qua-tang",
-      "order": 5,
-      "parent": "qua-cay-xanh"
-    },
-    {
-      "slug": "qua-cay-trong-phong",
-      "name": "Cây xanh trong phòng",
-      "category": "qua-tang",
-      "order": 6,
-      "parent": "qua-cay-xanh"
     }
   ],
   "occasions": [
@@ -278,303 +266,11 @@
   ],
   "products": [
     {
-      "slug": "bo-hoa-niem-vui-tran-day",
-      "name": "Bó hoa Niềm Vui Tràn Đầy",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "sinh-nhat"
-      ],
-      "price": 1050000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "featured": true,
-      "short": "Ping pong hồng, hồng kem và cát tường gói giấy hồng phấn.",
-      "description": "Bó hoa Niềm Vui Tràn Đầy gồm: Hoa ping pong 8 cành; Hoa hồng kem 10 cành; Hoa cát tường xoăn phớt hồng 10 cành; Hoa baby hồng 50 gram; Tú cầu xanh bơ 2 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 10
-    },
-    {
-      "slug": "bo-cam-tu-cau-trang-trong",
-      "name": "Bó cẩm tú cầu Trắng Trong",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "sinh-nhat"
-      ],
-      "price": 650000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Bảy cành cẩm tú cầu trắng gói giấy hồng, nhẹ nhàng thanh lịch.",
-      "description": "Bó cẩm tú cầu Trắng Trong gồm: Hoa cẩm tú cầu trắng 7 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 20
-    },
-    {
-      "slug": "gio-hoa-hy-vong",
-      "name": "Giỏ hoa Hy Vọng",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "sinh-nhat",
-        "chuc-mung"
-      ],
-      "price": 660000,
-      "unit": "giỏ",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "featured": true,
-      "short": "Hướng dương, đồng tiền trắng và cát tường trong giỏ mây.",
-      "description": "Giỏ hoa Hy Vọng gồm: Hoa hướng dương 7 cành; Hoa đồng tiền trắng 5 cành; Hoa cát tường trắng 3-5 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 30
-    },
-    {
-      "slug": "lang-hoa-thien-loc",
-      "name": "Lẵng hoa Thiên Lộc",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "chuc-mung"
-      ],
-      "price": 1360000,
-      "unit": "lẵng",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Hồng đỏ và hồng kem pastel, lẵng chúc mừng khai trương.",
-      "description": "Lẵng hoa Thiên Lộc gồm: Hoa hồng đỏ 25 cành; Hoa hồng kem pastel 30 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 40
-    },
-    {
-      "slug": "ke-hoa-buoc-tien-vung-chac",
-      "name": "Kệ hoa Bước Tiến Vững Chắc",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "chuc-mung"
-      ],
-      "price": 2150000,
-      "unit": "kệ",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Kệ hoa trăm cành hồng kem và hồng Ohara mừng khai trương.",
-      "description": "Kệ hoa Bước Tiến Vững Chắc gồm: Hoa hồng kem 50 cành; Hoa hồng Ohara 50 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 50
-    },
-    {
-      "slug": "chau-lan-ho-diep-10-cay",
-      "name": "Chậu lan hồ điệp 10 cây",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "chuc-mung"
-      ],
-      "price": 3250000,
-      "unit": "chậu",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Mười cây lan hồ điệp trắng điểm tím, chậu sứ trang nhã.",
-      "description": "Chậu lan hồ điệp 10 cây gồm: Cây lan hồ điệp 10 cây.",
-      "needsRealPhoto": true,
-      "sortOrder": 60
-    },
-    {
-      "slug": "bo-hong-do-red-wine",
-      "name": "Bó hồng đỏ Red Wine",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "8-3",
-        "14-2"
-      ],
-      "price": 590000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Mười lăm cành hồng đỏ gói giấy kraft, nồng nàn ngày 14/2.",
-      "description": "Bó hồng đỏ Red Wine gồm: Hoa hồng đỏ 15 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 70
-    },
-    {
-      "slug": "bo-hong-dreamy-love",
-      "name": "Bó hồng Dreamy Love",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "8-3",
-        "14-2"
-      ],
-      "price": 610000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Mười lăm cành hồng đỏ Pháp gói giấy trắng, nơ đỏ.",
-      "description": "Bó hồng Dreamy Love gồm: Hoa hồng đỏ pháp 15 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 80
-    },
-    {
-      "slug": "bo-hoa-ban-mai",
-      "name": "Bó hoa Ban Mai",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "20-11",
-        "8-3"
-      ],
-      "price": 720000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Hồng kem và cát tường xanh, tươi tắn cho ngày của phái đẹp.",
-      "description": "Bó hoa Ban Mai gồm: Hoa hồng kem 15 cành; Hoa cát tường xanh 5 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 90
-    },
-    {
-      "slug": "bo-hong-kem-diu-dang",
-      "name": "Bó hồng kem Dịu Dàng",
-      "category": "hoa-tuoi",
-      "occasions": [
-        "chuc-mung"
-      ],
-      "price": 590000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Mười lăm cành hồng kem gói giấy trắng, dịu dàng thanh lịch.",
-      "description": "Bó hồng kem Dịu Dàng gồm: Hoa hồng kem 15 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 100
-    },
-    {
-      "slug": "bo-huong-duong-ngay-tuoi-sang",
-      "name": "Bó hướng dương Ngày Tươi Sáng",
-      "category": "hoa-tuoi",
-      "sub": "bo-huong-duong",
-      "occasions": [
-        "chuc-mung",
-        "20-11",
-        "tot-nghiep"
-      ],
-      "price": 540000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "featured": true,
-      "short": "Mười cành hướng dương gói giấy kraft, tri ân thầy cô.",
-      "description": "Bó hướng dương Ngày Tươi Sáng gồm: Hoa Hướng Dương 10 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 110
-    },
-    {
-      "slug": "bo-huong-duong-tin-yeu",
-      "name": "Bó hướng dương Tin Yêu",
-      "category": "hoa-tuoi",
-      "sub": "bo-huong-duong",
-      "occasions": [
-        "chuc-mung",
-        "tot-nghiep"
-      ],
-      "price": 330000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Ba cành hướng dương cùng baby trắng, nhỏ xinh dễ trao tay.",
-      "description": "Bó hướng dương Tin Yêu gồm: Hoa hướng dương 3 cành; Hoa baby trắng 50 gram.",
-      "needsRealPhoto": true,
-      "sortOrder": 120
-    },
-    {
-      "slug": "bo-hoa-super-spirit",
-      "name": "Bó hoa Super Spirit",
-      "category": "hoa-tuoi",
-      "sub": "bo-huong-duong",
-      "occasions": [
-        "chuc-mung",
-        "tot-nghiep"
-      ],
-      "price": 1950000,
-      "unit": "bó",
-      "images": [
-        {
-          "src": "/images/photos/flower-bouquet.webp",
-          "alt": "Ảnh minh họa nhóm Hoa tươi"
-        }
-      ],
-      "ocopCertified": false,
-      "short": "Hướng dương, hồng vàng và tulip cam, bó lớn rực rỡ.",
-      "description": "Bó hoa Super Spirit gồm: Hoa hướng dương 10 cành; Hoa hồng vàng 10 cành; Hoa tulip cam nhập khẩu 10 cành.",
-      "needsRealPhoto": true,
-      "sortOrder": 130
-    },
-    {
       "slug": "cay-phat-tai-bup-sen",
       "name": "Cây phát tài búp sen",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-de-ban"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -597,12 +293,7 @@
       "name": "Cây phát tài búp sen thủy sinh 5 ngọn",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-de-ban"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -625,12 +316,7 @@
       "name": "Cây hồng lộc",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-trong-phong"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -653,12 +339,7 @@
       "name": "Cây kim tiền",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-de-ban"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -682,12 +363,7 @@
       "name": "Cây kim tiền (bụi lớn, đặt sàn)",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-trong-phong"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -710,12 +386,7 @@
       "name": "Cây hạnh phúc",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-trong-phong"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -738,12 +409,7 @@
       "name": "Cây hạnh phúc 2 tầng",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-trong-phong"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -766,12 +432,7 @@
       "name": "Cây sống đời",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-de-ban"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -794,12 +455,7 @@
       "name": "Chậu sen đá",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "qua-cay-de-ban"
-        }
-      ],
+      "alsoIn": [],
       "occasions": [
         "chuc-mung"
       ],
@@ -1193,7 +849,7 @@
       "sub": "trong-nuoc",
       "occasions": [],
       "price": 45000,
-      "unit": "nải",
+      "unit": "kg",
       "images": [
         {
           "src": "/images/photos/fruit-fresh.webp",
@@ -1238,7 +894,7 @@
       "sub": "trong-nuoc",
       "occasions": [],
       "price": 75000,
-      "unit": "trái",
+      "unit": "kg",
       "images": [
         {
           "src": "/images/photos/fruit-fresh.webp",
@@ -1422,7 +1078,7 @@
         "cung-le"
       ],
       "price": 100000,
-      "unit": "trái",
+      "unit": "kg",
       "images": [
         {
           "src": "/images/photos/fruit-fresh.webp",
@@ -1549,7 +1205,7 @@
       "sub": "nhap-khau",
       "occasions": [],
       "price": 60000,
-      "unit": "hộp",
+      "unit": "kg",
       "images": [
         {
           "src": "/images/photos/fruit-fresh.webp",
@@ -1588,7 +1244,7 @@
       "slug": "gio-trai-cay-qua-bieu",
       "name": "Giỏ trái cây quà biếu",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "sinh-nhat",
         "chuc-mung"
@@ -1617,7 +1273,7 @@
       "slug": "bo-3-hop-go-trai-cay",
       "name": "Bộ 3 hộp gỗ trái cây",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "chuc-mung"
       ],
@@ -1642,7 +1298,7 @@
       "slug": "hop-qua-trai-cay-no-do",
       "name": "Hộp quà trái cây Nơ Đỏ",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "sinh-nhat",
         "14-2"
@@ -1669,7 +1325,7 @@
       "slug": "khay-qua-trai-cay-sum-vay",
       "name": "Khay quà trái cây Sum Vầy",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "chuc-mung",
         "cung-le"
@@ -1695,7 +1351,7 @@
       "slug": "khay-qua-dau-nho-tao",
       "name": "Khay quà dâu nho táo",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "sinh-nhat",
         "8-3"
@@ -1722,7 +1378,7 @@
       "slug": "khay-qua-nho-xanh-that-no",
       "name": "Khay quà nho xanh thắt nơ",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "chuc-mung",
         "20-11"
@@ -1912,7 +1568,7 @@
       "slug": "gio-trai-cay-sum-vay",
       "name": "Giỏ trái cây Sum Vầy",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "sinh-nhat",
         "chuc-mung",
@@ -1944,7 +1600,7 @@
       "slug": "set-trai-cay-sinh-nhat",
       "name": "Set trái cây sinh nhật Ngọt Ngào",
       "category": "qua-tang",
-      "sub": "qua-hoa-trai-cay",
+      "sub": "qua-lang-hoa",
       "occasions": [
         "sinh-nhat"
       ],

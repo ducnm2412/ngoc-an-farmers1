@@ -8,27 +8,27 @@ import { publicCatalog, publicContent } from '@/services/public'
 const root = path.resolve(__dirname, '..')
 
 describe('Seed dữ liệu ban đầu', () => {
-  it('nhập đủ 81 sản phẩm, 6 nhóm, nội dung trang; chạy lại không trùng', async () => {
+  it('nhập đủ 68 sản phẩm, 6 nhóm, nội dung trang; chạy lại không trùng', async () => {
     const opts = { dataFile: path.join(root, 'seed/data.json'), publicDir: path.resolve(root, '../fe/public') }
     const first = await runSeed(opts)
-    expect(first.products).toBe(81)
+    expect(first.products).toBe(68)
     await runSeed(opts)
     const c = await collections()
-    expect(await c.products.countDocuments()).toBe(81)
+    expect(await c.products.countDocuments()).toBe(68)
     expect(await c.categories.countDocuments()).toBe(6)
     expect(await c.media.countDocuments()).toBe(first.media)
 
     const catalog = await publicCatalog()
-    expect(catalog.products).toHaveLength(81)
-    // Quà tặng: 4 loại quà (Mâm dâng lễ nằm dưới Hoa & trái cây), không còn nhóm con gói
+    expect(catalog.products).toHaveLength(68)
+    // Quà tặng, mâm lễ: đúng 4 loại quà (21/12/2026), Gói quà thực dưỡng gắn HOT; Hoa tươi chưa có sản phẩm
     expect(catalog.categories.find((x) => x.id === 'qua-tang')?.subs).toEqual([
-      { id: 'qua-hoa-trai-cay', name: 'Hoa & trái cây' },
-      { id: 'qua-mam-dang-le', name: 'Mâm dâng lễ', parent: 'qua-hoa-trai-cay' },
-      { id: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng' },
-      { id: 'qua-cay-xanh', name: 'Cây xanh' },
-      { id: 'qua-cay-de-ban', name: 'Cây xanh để bàn', parent: 'qua-cay-xanh' },
-      { id: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', parent: 'qua-cay-xanh' },
+      { id: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', hot: true },
+      { id: 'qua-hoa-bo', name: 'Hoa bó' },
+      { id: 'qua-lang-hoa', name: 'Lẵng hoa' },
+      { id: 'qua-mam-dang-le', name: 'Mâm lễ' },
     ])
+    expect(catalog.products.some((p) => p.category === 'hoa-tuoi')).toBe(false)
+    expect(catalog.products.filter((p) => p.category === 'trai-cay-tuoi').every((p) => p.unit === 'kg')).toBe(true)
     expect(catalog.products.filter((p) => p.category === 'qua-tang').every((p) => p.goi && p.sub?.startsWith('qua-'))).toBe(true)
     expect(catalog.products.filter((p) => p.category === 'thuc-duong').every((p) => (p.price === null || p.goi) && p.alsoIn?.some((m) => m.sub === 'qua-thuc-duong'))).toBe(true)
     const hero = (await publicContent('home-hero')) as { cat: string; image: string }[]

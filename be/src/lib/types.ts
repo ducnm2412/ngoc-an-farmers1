@@ -66,6 +66,8 @@ export type SubcategoryDoc = {
   /** Slug nhóm con cha (cùng nhóm, chỉ 1 cấp) */
   parent?: string
   order: number
+  /** Gắn nhãn HOT trên web (vd. Gói quà thực dưỡng – khách yêu cầu 21/12/2026) */
+  hot?: boolean
   updatedAt: Date
 }
 export type OccasionDoc = { _id: ObjectId; slug: string; label: string; note: string; solemn: boolean; order: number; updatedAt: Date }

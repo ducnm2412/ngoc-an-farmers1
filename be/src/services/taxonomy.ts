@@ -89,6 +89,7 @@ export async function createSubcategory(actor: Actor, input: unknown) {
       category: data.category,
       ...(data.parent ? { parent: data.parent } : {}),
       order: data.order,
+      ...(data.hot ? { hot: true } : {}),
       updatedAt: new Date(),
     })
   } catch (err) {
@@ -107,8 +108,9 @@ export async function updateSubcategory(actor: Actor, slug: string, input: unkno
   const cur = await subcategories.findOne({ slug })
   if (!cur) throw notFound('Nhóm con')
   await assertParent(cur.category, data.parent, slug)
-  const set = { name: data.name, order: data.order, updatedAt: new Date() }
-  await subcategories.updateOne({ slug }, data.parent ? { $set: { ...set, parent: data.parent } } : { $set: set, $unset: { parent: '' } })
+  const set = { name: data.name, order: data.order, updatedAt: new Date(), ...(data.parent ? { parent: data.parent } : {}), ...(data.hot ? { hot: true } : {}) }
+  const unset = { ...(data.parent ? {} : { parent: '' as const }), ...(data.hot ? {} : { hot: '' as const }) }
+  await subcategories.updateOne({ slug }, Object.keys(unset).length ? { $set: set, $unset: unset } : { $set: set })
   await revalidateFe('catalog')
 }
 

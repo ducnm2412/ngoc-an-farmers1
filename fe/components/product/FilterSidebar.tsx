@@ -9,6 +9,7 @@ import { GIFT_CATEGORY, GIFT_PACKAGES } from '@/config/giftPackages'
 import { GIFT_RECIPIENTS, GIFT_RECIPIENT_SUB } from '@/config/giftRecipients'
 import { cx } from '@/lib/format'
 import { IconChevronDown } from '@/components/common/Icons'
+import HotTag from '@/components/common/HotTag'
 
 /** Dịp là ngày lễ cố định trong năm: nhãn dạng ngày/tháng ("20/11", "8/3", "14/2") */
 const isHolidayOccasion = (o: { label: string }) => /^\d{1,2}\/\d{1,2}$/.test(o.label.trim())
@@ -25,6 +26,8 @@ type Option = {
   defaultOpen?: boolean
   /** Chỉ là tiêu đề gom nhóm (vd. "Lễ"): bấm cả dòng để mở/đóng, không phải link lọc */
   groupOnly?: boolean
+  /** Nhóm con làm nổi: nhãn HOT cạnh tên */
+  hot?: boolean
 }
 
 /** Khối lọc thu gọn được: <details> chạy cả khi chưa hydrate, không cần JS */
@@ -59,7 +62,10 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
       )}
     >
       {/* Mục đang chọn: nền cát nhạt + chữ đậm (không chỉ dựa vào màu) */}
-      <span className="flex-1">{o.label}</span>
+      <span className="flex flex-1 items-center gap-2">
+        {o.label}
+        {o.hot && <HotTag />}
+      </span>
       {trailing}
     </Link>
   )
@@ -128,7 +134,7 @@ function OptionList({ options }: { options: Option[] }) {
               </>
               )}
             </div>
-            {/* Danh sách con dùng lại OptionList → nhóm con có con (Hoa & trái cây, Cây xanh…) cũng có nút ▾ mở/đóng */}
+            {/* Danh sách con dùng lại OptionList → nhóm con có con cũng có nút ▾ mở/đóng */}
             <div id={listId} hidden={!isOpen} className="ml-4 border-l border-line pl-2">
               <OptionList options={o.subs} />
             </div>
@@ -155,13 +161,14 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
       const subOption = (sc: (typeof subs)[number]): Option => ({
         key: sc.id,
         label: sc.name,
+        hot: sc.hot,
         next: withCategory(f, c.id, sc.id),
         active: f.loai === sc.id && !(sc.id === GIFT_RECIPIENT_SUB && f.tang),
         nested: true,
         // Mở sẵn khi đang lọc nhóm con này hoặc nhóm con cấp dưới của nó
         defaultOpen: f.loai === sc.id || subs.some((x) => x.parent === sc.id && x.id === f.loai),
         // Nhóm con có parent hiện thụt vào dưới nhóm con cha (bấm cha = lọc cha, gồm cả con).
-        // Hoa & trái cây (Quà tặng): thêm các mục người nhận theo mục 2.4 của khách (16/12/2026)
+        // Lẵng hoa (Quà tặng): thêm các mục người nhận theo mục 2.4 của khách (16/12/2026, chuyển sang Lẵng hoa 21/12)
         subs: [
           ...(sc.id === GIFT_RECIPIENT_SUB
             ? GIFT_RECIPIENTS.map((r) => ({
