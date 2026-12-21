@@ -83,3 +83,4 @@
 | `be/public/brand/logo-wordmark.png`, `logo-wordmark-light.png`, `auth-cover.webp` | Chép nguyên từ `fe/public/images/brand/` và `photos/about-farmer.webp` (xem các dòng trên) | Như bản gốc | Như bản gốc | CMS: thanh bên, trang đăng nhập |
 | `be/seed/thuc-duong-images/*.webp` (135 ảnh, CMS → Cloudinary) | Ảnh sản phẩm khách Ngọc An gửi trong file "DANH MUC SAN PHAM-NGOC AN-CHOT CHAO HANG" (19/12/2026) | Ngọc An Farmers Market | Khách cung cấp, dùng cho web của khách |
 | `be/seed/hoa-trai-cay-images/*.webp` (15 ảnh, CMS → Cloudinary) | Ảnh gốc giỏ/tháp hoa trái cây khách Ngọc An gửi (19/12/2026) | Ngọc An Farmers Market | Khách cung cấp, dùng cho web của khách |
+| `be/seed/qua-tet-images/gio-qua-tet-thuc-duong.webp` (CMS) | Ảnh giỏ quà Tết thực dưỡng khách Ngọc An gửi (21/12/2026) | Ngọc An Farmers Market | Khách cung cấp, dùng cho web của khách |

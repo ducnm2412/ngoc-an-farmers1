@@ -209,53 +209,60 @@
       "order": 2
     },
     {
+      "slug": "tet",
+      "label": "Tết",
+      "note": "Quà biếu năm mới",
+      "solemn": false,
+      "order": 3
+    },
+    {
       "slug": "cung-le",
       "label": "Cúng lễ",
       "note": "Rằm, mùng một, lễ Tết",
       "solemn": true,
-      "order": 3
+      "order": 4
     },
     {
       "slug": "dam-gio",
       "label": "Đám giỗ",
       "note": "Mâm lễ thành kính",
       "solemn": true,
-      "order": 4
+      "order": 5
     },
     {
       "slug": "20-11",
       "label": "20/11",
       "note": "Tri ân thầy cô",
       "solemn": false,
-      "order": 5
+      "order": 6
     },
     {
       "slug": "8-3",
       "label": "8/3",
       "note": "Quốc tế Phụ nữ",
       "solemn": false,
-      "order": 6
+      "order": 7
     },
     {
       "slug": "14-2",
       "label": "14/2",
       "note": "Ngày lễ tình nhân",
       "solemn": false,
-      "order": 7
+      "order": 8
     },
     {
       "slug": "tot-nghiep",
       "label": "Tốt nghiệp",
       "note": "Mừng ngày ra trường",
       "solemn": false,
-      "order": 8
+      "order": 9
     },
     {
       "slug": "khai-giang",
       "label": "Khai giảng",
       "note": "Năm học mới",
       "solemn": false,
-      "order": 9
+      "order": 10
     }
   ],
   "products": [

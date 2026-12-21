@@ -204,6 +204,14 @@ const occasionPaths: Record<OccasionId, ReactNode> = {
       <circle cx="12" cy="12" r="2.2" />
     </>
   ),
+  // Bao lì xì
+  tet: (
+    <>
+      <rect x="6" y="3" width="12" height="18" rx="2" />
+      <path d="M6 7.5c2 1.6 4 2.4 6 2.4s4-.8 6-2.4" />
+      <circle cx="12" cy="12.5" r="1.8" />
+    </>
+  ),
   'cung-le': (
     <>
       <path d="M8 21h8M9 21l.8-5h4.4l.8 5M7 16h10" />

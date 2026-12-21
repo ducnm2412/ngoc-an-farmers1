@@ -1,9 +1,10 @@
 import type { Occasion, OccasionId } from '@/types'
 
-/** 9 dịp lọc nhanh (REQUIREMENTS mục 6) */
+/** 10 dịp lọc nhanh (REQUIREMENTS mục 6; Tết thêm 21/12/2026) */
 export const occasions: Occasion[] = [
   { id: 'sinh-nhat', label: 'Sinh nhật', note: 'Hoa, bánh, giỏ trái cây' },
   { id: 'chuc-mung', label: 'Chúc mừng', note: 'Khai trương, thăng chức' },
+  { id: 'tet', label: 'Tết', note: 'Quà biếu năm mới' },
   { id: 'cung-le', label: 'Cúng lễ', note: 'Rằm, mùng một, lễ Tết', solemn: true },
   { id: 'dam-gio', label: 'Đám giỗ', note: 'Mâm lễ thành kính', solemn: true },
   { id: '20-11', label: '20/11', note: 'Tri ân thầy cô' },

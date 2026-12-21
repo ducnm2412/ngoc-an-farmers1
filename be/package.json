@@ -23,7 +23,8 @@
     "import:hoa-trai-cay": "tsx --env-file-if-exists=.env src/seed/import-hoa-trai-cay.ts",
     "migrate:danh-muc-2112": "tsx --env-file-if-exists=.env src/seed/migrate-danh-muc-2112.ts",
     "upscale:anh-nho": "tsx --env-file-if-exists=.env src/seed/upscale-small-images.ts",
-    "migrate:hot-thuc-duong": "tsx --env-file-if-exists=.env src/seed/migrate-hot-thuc-duong.ts"
+    "migrate:hot-thuc-duong": "tsx --env-file-if-exists=.env src/seed/migrate-hot-thuc-duong.ts",
+    "import:qua-tet": "tsx --env-file-if-exists=.env src/seed/import-qua-tet.ts"
   },
   "dependencies": {
     "cloudinary": "2.11.0",

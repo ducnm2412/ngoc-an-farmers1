@@ -54,6 +54,7 @@ export type CertId = 'ocop' | 'vietgap' | 'globalgap' | 'xuat-khau' | 'phat-thai
 export type OccasionId =
   | 'sinh-nhat'
   | 'chuc-mung'
+  | 'tet'
   | 'cung-le'
   | 'dam-gio'
   | '20-11'
@@ -128,6 +129,8 @@ export type Product = {
   featured?: boolean
   /** Sản phẩm đặc trưng từ public/signature.json (thuộc nhóm nha-ngoc-an từ 09/12) */
   signature?: boolean
+  /** Giỏ/hộp quà ngoài nhóm Quà tặng → có khung nâng cấp quà tặng (hasGiftAddons, CMS) */
+  giftBasket?: boolean
   /** 10 – 15 từ, dùng trên thẻ sản phẩm */
   short: string
   description: string
