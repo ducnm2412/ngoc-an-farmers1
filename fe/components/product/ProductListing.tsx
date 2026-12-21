@@ -81,7 +81,7 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
   ].filter((c): c is { key: string; label: string; href: string } => !!c)
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[19rem_1fr] lg:gap-10 xl:grid-cols-[21rem_1fr]">
+    <div className="grid gap-6 lg:grid-cols-[20rem_1fr] lg:gap-10 xl:grid-cols-[21rem_1fr]">
       <FilterSidebar filters={f} count={list.length} />
 
       <div id={LISTING_ANCHOR} className="min-w-0 scroll-mt-[calc(var(--header-h)+1.5rem)]">

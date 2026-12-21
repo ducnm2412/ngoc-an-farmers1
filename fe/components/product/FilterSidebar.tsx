@@ -31,9 +31,9 @@ type Option = {
 }
 
 /** Khối lọc thu gọn được: <details> chạy cả khi chưa hydrate, không cần JS */
-function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
+function FilterGroup({ title, children, defaultOpen = true }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
   return (
-    <details open className="group border-b border-line py-3 last-of-type:border-b-0">
+    <details open={defaultOpen} className="group border-b border-line py-3 last-of-type:border-b-0">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-[1.05rem] font-semibold text-earth-deep [&::-webkit-details-marker]:hidden">
         {title}
         <IconChevronDown
@@ -46,6 +46,20 @@ function FilterGroup({ title, children }: { title: string; children: ReactNode }
   )
 }
 
+/** Tên + nhãn HOT nhỏ dính vào từ cuối (không tách dòng giữa từ cuối và nhãn), tên giữ nguyên 1 dòng khi đủ chỗ */
+function HotLabel({ label }: { label: string }) {
+  const cut = label.lastIndexOf(' ')
+  return (
+    <span className="flex-1">
+      {cut > 0 && `${label.slice(0, cut)} `}
+      <span className="whitespace-nowrap">
+        {label.slice(cut + 1)}
+        <HotTag sup />
+      </span>
+    </span>
+  )
+}
+
 function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode; onSelect?: () => void }) {
   return (
     <Link
@@ -54,18 +68,16 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
       onClick={onSelect}
       aria-current={o.active ? 'true' : undefined}
       className={cx(
-        'flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg pl-2 text-[0.9375rem] transition-colors duration-300 ease-[var(--ease-nature)]',
+        'flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg pl-2 transition-colors duration-300 ease-[var(--ease-nature)]',
+        // Nhóm con nhỏ hơn 1 nấc (trước đây 2 lớp cỡ chữ cùng gắn → nhóm con vẫn 15px)
+        o.nested ? 'text-[0.875rem]' : 'text-[0.9375rem]',
         // Có số lượng: cột số rộng 44px sát mép phải, thẳng tâm với nút mũi tên của dòng có nhóm con
         trailing ? 'pr-0' : 'pr-2',
-        o.nested && 'text-[0.875rem]',
         o.active ? 'bg-sand-soft font-semibold text-earth-deep' : 'text-earth-deep hover:bg-cream',
       )}
     >
       {/* Mục đang chọn: nền cát nhạt + chữ đậm (không chỉ dựa vào màu) */}
-      <span className="flex flex-1 items-center gap-2">
-        {o.label}
-        {o.hot && <HotTag />}
-      </span>
+      {o.hot ? <HotLabel label={o.label} /> : <span className="flex-1">{o.label}</span>}
       {trailing}
     </Link>
   )
@@ -155,7 +167,8 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
   const groupOptions: Option[] = [
     { key: 'all', label: 'Tất cả', next: withCategory(f, null), active: !f.nhom },
     // 6 nhóm đúng thứ tự data/categories.ts (REQUIREMENTS mục 5, chốt lại 09/12)
-    ...categories.map((c) => {
+    // Đánh số 1–6 trước tên nhóm (khách yêu cầu 21/12/2026): thứ tự cố định nên số có nghĩa thật
+    ...categories.map((c, i) => {
       const subs = c.subs ?? []
       const ids = new Set(subs.map((sc) => sc.id))
       const subOption = (sc: (typeof subs)[number]): Option => ({
@@ -184,7 +197,7 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
       })
       return {
         key: c.id,
-        label: c.name,
+        label: `${i + 1}. ${c.name}`,
         next: withCategory(f, c.id),
         active: f.nhom === c.id && !f.loai,
         defaultOpen: f.nhom === c.id,
@@ -271,10 +284,11 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
             <OptionList options={recipientOptions} />
           </FilterGroup>
         )}
-        <FilterGroup title="Dịp tặng / lễ">
+        {/* Dịp và Khoảng giá thu gọn sẵn, bấm tiêu đề mới mở (khách yêu cầu 21/12/2026); đang lọc theo nhóm đó thì mở sẵn */}
+        <FilterGroup title="Dịp tặng / lễ" defaultOpen={!!f.dip}>
           <OptionList options={occasionOptions} />
         </FilterGroup>
-        <FilterGroup title="Khoảng giá">
+        <FilterGroup title="Khoảng giá" defaultOpen={!!f.gia}>
           <OptionList options={priceOptions} />
         </FilterGroup>
 
