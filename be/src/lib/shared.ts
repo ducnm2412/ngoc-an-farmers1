@@ -99,13 +99,21 @@ export const giftPackageName = (slug: string | undefined) => GIFT_PACKAGE_TIERS.
 
 /**
  * Nhóm Sản phẩm thực dưỡng: khách nhận gói quà từ mọi món trong nhóm (nhãn HOT trên nhóm). Từ 21/12/2026 các món này
- * KHÔNG còn nằm trong Quà tặng nhưng vẫn có gói theo giá (`goi`) và nâng cấp quà tặng như hàng quà tặng.
+ * KHÔNG còn nằm trong Quà tặng nhưng vẫn có gói theo giá (`goi`); nâng cấp quà tặng chỉ khi là giỏ/hộp quà (hasGiftAddons).
  */
 export const GIFT_FOOD_CATEGORY = 'thuc-duong'
 
-/** Sản phẩm làm quà được (gói theo giá, nâng cấp quà): Quà tặng (nhóm chính hoặc nhóm phụ alsoIn) hoặc nhóm Thực dưỡng */
+/** Sản phẩm làm quà được (gói theo giá, ưu đãi quà tặng): Quà tặng (nhóm chính hoặc nhóm phụ alsoIn) hoặc nhóm Thực dưỡng */
 export const isGiftProduct = (p: { category: string; alsoIn?: readonly { category: string }[] | null }) =>
   p.category === GIFT_CATEGORY || p.category === GIFT_FOOD_CATEGORY || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
+
+/**
+ * Có khung "Nâng cấp quà tặng" (14.14): chỉ hàng Quà tặng (nhóm chính hoặc nhóm phụ) hoặc món bật cờ `giftBasket`
+ * (giỏ/hộp quà nằm ở nhóm khác, vd. giỏ quà Tết thực dưỡng). Món thực dưỡng lẻ chỉ có gói theo giá (khách chốt 21/12/2026).
+ * Giữ khớp fe/config/giftAddons.ts.
+ */
+export const hasGiftAddons = (p: { category: string; alsoIn?: readonly { category: string }[] | null; giftBasket?: boolean | null }) =>
+  p.category === GIFT_CATEGORY || !!p.giftBasket || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
 
 /**
  * Loại quà = nhóm con của "Quà tặng, mâm lễ" (khách chốt 21/12/2026, REQUIREMENTS mục 5): đúng 3 nhóm con, thứ tự này

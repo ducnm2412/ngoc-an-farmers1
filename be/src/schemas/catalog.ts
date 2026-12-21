@@ -76,6 +76,8 @@ export const productSchema = z.object({
   homemade: z.boolean().default(false),
   featured: z.boolean().default(false),
   signature: z.boolean().default(false),
+  /** Giỏ/hộp quà ngoài nhóm Quà tặng → có khung nâng cấp quà tặng (hasGiftAddons) */
+  giftBasket: z.boolean().default(false),
   short: requiredText(160, 'Vui lòng nhập mô tả ngắn'),
   description: requiredText(4000, 'Vui lòng nhập mô tả chi tiết'),
   originNote: optionalText(1000),

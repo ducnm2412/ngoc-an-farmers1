@@ -1,4 +1,5 @@
-import { isGiftProduct } from './giftPackages'
+import type { Product } from '@/types'
+import { GIFT_CATEGORY } from './giftPackages'
 
 /**
  * Nâng cấp quà tặng khách chọn thêm ở trang chi tiết (REQUIREMENTS 14.14, khách gửi 12/12/2026).
@@ -49,8 +50,12 @@ export type GiftAddonPick = { id: GiftAddonId; qty: number }
 const byId = new Map(GIFT_ADDONS.map((a) => [a.id, a]))
 export const giftAddonById = (id: GiftAddonId) => byId.get(id)
 
-/** Sản phẩm thuộc Quà tặng (nhóm chính hoặc nhóm phụ) → có tùy chọn nâng cấp */
-export { isGiftProduct }
+/**
+ * Có khung nâng cấp: hàng Quà tặng (nhóm chính hoặc nhóm phụ) hoặc món bật cờ `giftBasket` (giỏ/hộp quà ở nhóm khác).
+ * Món thực dưỡng lẻ chỉ có gói theo giá, không có nâng cấp (khách chốt 21/12/2026). Giữ khớp be/src/lib/shared.ts.
+ */
+export const hasGiftAddons = (p: Pick<Product, 'category' | 'alsoIn' | 'giftBasket'>) =>
+  p.category === GIFT_CATEGORY || !!p.giftBasket || !!p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
 
 /** Đơn giá 1 hạng mục theo các lựa chọn hiện tại (null = báo giá sau) */
 export function giftAddonUnitPrice(a: GiftAddon, picks: readonly GiftAddonPick[]) {

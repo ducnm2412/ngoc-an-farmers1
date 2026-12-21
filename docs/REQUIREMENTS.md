@@ -117,6 +117,7 @@ Phải lọc sản phẩm được theo dịp. Danh sách dịp tối thiểu (l
 
 - Sinh nhật
 - Chúc mừng
+- Tết (thêm 21/12/2026 theo yêu cầu khách: quà biếu năm mới, không phải dịp thờ cúng)
 - Lễ / cúng lễ
 - Cúng giỗ / đám giỗ
 - 20/11 (Ngày Nhà giáo Việt Nam)
@@ -439,6 +440,8 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 21/12/2026 | Dev | Khách chốt lại nhóm 4 + HOT (sửa thẳng CSDL: `be/src/seed/migrate-hot-thuc-duong.ts`, `npm run migrate:hot-thuc-duong`): **Quà tặng, mâm lễ** chỉ còn Hoa bó · Lẵng hoa · Mâm lễ (xóa nhóm con Gói quà thực dưỡng, gợi ý nhóm "Hoa bó, lẵng hoa, mâm lễ"); nhãn **HOT** chuyển lên nhóm **3. Sản phẩm thực dưỡng** – cờ mới `hot` trên nhóm (admin › Nhóm hàng: "Gắn nhãn HOT cạnh tên nhóm trên web"), web hiện ở sidebar `/san-pham` và menu Sản phẩm (desktop + mobile). 162 món thực dưỡng gỡ khỏi Quà tặng nhưng **giữ** gói theo giá, khung ưu đãi quà tặng và nâng cấp quà (`isGiftProduct` gồm nhóm thực dưỡng – `GIFT_FOOD_CATEGORY`) |
 | 21/12/2026 | Dev | Nhãn HOT của nhóm đổi thành **ruy băng vắt chéo góc trên bên trái** theo mẫu khách (dải cam đất đậm chữ trắng "HOT", hai đầu gập nâu đất – `HotRibbon` trong `components/common/HotTag.tsx`): sidebar `/san-pham` (dòng nhóm có viền nhẹ, chữ thụt nhường chỗ ruy băng), menu Sản phẩm desktop và mobile |
 | 21/12/2026 | Dev | Ruy băng HOT thu nhỏ (khung 40px, chữ 10px) và chuyển sang **góc trên bên phải** theo khách; sidebar bỏ thụt chữ, giữ viền nhẹ |
+| 21/12/2026 | Dev | Thêm dịp **Tết** (mục 6, slug `tet`, không thờ cúng, đứng sau Chúc mừng). Giỏ quà Tết khách gửi: gắn dịp Tết + Cúng lễ cho 3 món lẻ đã có (Hạt sen sấy giòn NABH15, Hạt bí NABH14, Trà cần tây NATT13) và thêm combo "Giỏ quà Tết thực dưỡng" 675.000 ₫ (nhóm Thực dưỡng › Sản phẩm khác, ảnh khách gửi) – `be/src/seed/import-qua-tet.ts`. TODO(xac-nhan): ảnh giỏ có hộp nước ép tỏi đen Mộc Đan không nằm trong danh sách 3 món |
+| 21/12/2026 | Dev | Khách: khung **Nâng cấp quà tặng** (14.14) chỉ hiện khi sản phẩm là giỏ/hộp quà, không hiện ở món thực dưỡng lẻ. Thêm cờ sản phẩm `giftBasket` (admin: "Là giỏ/hộp quà", chỉ hiện với nhóm ngoài Quà tặng); điều kiện `hasGiftAddons()` (be `lib/shared.ts`, fe `config/giftAddons.ts`) = nhóm Quà tặng (chính/phụ) hoặc `giftBasket`. Món thực dưỡng lẻ vẫn có gói theo giá + ưu đãi quà tặng (`isGiftProduct`). Combo giỏ quà Tết thực dưỡng bật `giftBasket` |
 
 ---
 
@@ -537,7 +540,7 @@ Từ 16/12/2026 gói **không còn là nhóm con** của Quà tặng mà là tr�
 Bảng gốc có lỗi gõ ("Tên gói dịch vụe nhsi đến trung bìnhs", dấu chấm đầu dòng trước "Thiệp phong cách") – đã sửa khi đưa lên web, không đổi ý (như Q10).
 
 ### 14.14. Nâng cấp quà tặng – khách chọn thêm (khách gửi 12/12/2026)
-Ở trang chi tiết sản phẩm Quà tặng (nhóm chính hoặc nhóm phụ `qua-tang`), khách tích chọn các hạng mục dưới đây. Phụ thu **tính theo 1 sản phẩm** (1 giỏ/hộp), **cộng vào giá món đó trong tạm tính** vì khách tự chọn (khác phí gói 14.13 và phí giao – Ngọc An báo khi xác nhận). Cùng sản phẩm nhưng khác lựa chọn là 2 dòng riêng trong giỏ. CMS tự tính lại phụ thu, không tin giá trình duyệt gửi; đơn lưu tên + phụ thu từng hạng mục. Số liệu khai báo ở `fe/config/giftAddons.ts` và `be/src/lib/shared.ts` (giữ khớp 2 bên).
+Ở trang chi tiết sản phẩm Quà tặng (nhóm chính hoặc nhóm phụ `qua-tang`) hoặc sản phẩm nhóm khác được đánh dấu **là giỏ/hộp quà** (`giftBasket`, bật trong admin – vd. giỏ quà Tết thực dưỡng; món thực dưỡng lẻ như Ghẹ sữa rim **không** có khung này, chỉ có gói theo giá – khách chốt 21/12/2026), khách tích chọn các hạng mục dưới đây. Phụ thu **tính theo 1 sản phẩm** (1 giỏ/hộp), **cộng vào giá món đó trong tạm tính** vì khách tự chọn (khác phí gói 14.13 và phí giao – Ngọc An báo khi xác nhận). Cùng sản phẩm nhưng khác lựa chọn là 2 dòng riêng trong giỏ. CMS tự tính lại phụ thu, không tin giá trình duyệt gửi; đơn lưu tên + phụ thu từng hạng mục. Số liệu khai báo ở `fe/config/giftAddons.ts` và `be/src/lib/shared.ts` (giữ khớp 2 bên).
 
 | STT | Hạng mục | Mô tả | Phụ thu |
 |---|---|---|---|

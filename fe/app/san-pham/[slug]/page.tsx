@@ -15,10 +15,10 @@ import CertBadges, { CERT_LABELS, CERT_NOTES, hasCertLogo, showCerts } from '@/c
 import ProductCard from '@/components/product/ProductCard'
 import BuyBox from '@/components/product/BuyBox'
 import { GiftAddonSlot, GiftAddonsProvider } from '@/components/product/GiftAddonsState'
-import { isGiftProduct } from '@/config/giftAddons'
+import { hasGiftAddons } from '@/config/giftAddons'
 import GiftPerks from '@/components/product/GiftPerks'
 import { categoryHref, EMPTY_FILTERS, filtersHref } from '@/lib/productFilters'
-import { GIFT_CATEGORY, giftPackageById } from '@/config/giftPackages'
+import { GIFT_CATEGORY, giftPackageById, isGiftProduct } from '@/config/giftPackages'
 import { GIFT_RECIPIENTS } from '@/config/giftRecipients'
 import JsonLd from '@/components/seo/JsonLd'
 import { breadcrumbLd, productLd } from '@/lib/jsonLd'
@@ -291,7 +291,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                     name={p.name}
                     price={p.price}
                     unit={p.unit}
-                    gift={isGiftProduct(p)}
+                    gift={hasGiftAddons(p)}
                     side={
                       <ZaloButton className="px-3! sm:px-6!">
                         <span className="sm:hidden">Zalo</span>
@@ -312,7 +312,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
           </div>
           {/* Quà tặng: khung chọn nâng cấp trải hết chiều ngang dưới ảnh + thông tin (màn lớn; không phụ thuộc số ảnh).
               Màn nhỏ BuyBox tự hiện khung ngay trên nút mua */}
-          {p.price !== null && isGiftProduct(p) && (
+          {p.price !== null && hasGiftAddons(p) && (
             <div className="mt-4 hidden lg:block">
               <GiftAddonSlot wide />
             </div>

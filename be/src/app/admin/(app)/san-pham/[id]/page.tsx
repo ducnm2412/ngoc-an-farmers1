@@ -41,6 +41,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
     homemade: p.homemade,
     featured: p.featured,
     signature: p.signature,
+    giftBasket: !!p.giftBasket,
     short: p.short,
     description: p.description,
     originNote: p.originNote ?? '',

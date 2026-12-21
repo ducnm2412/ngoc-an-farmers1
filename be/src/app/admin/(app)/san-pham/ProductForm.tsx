@@ -9,7 +9,7 @@ import { useSave, useUnsavedWarning } from '@/components/ui/useSave'
 import { useToast } from '@/components/ui/Toast'
 import { ImagePicker } from '@/components/admin/ImagePicker'
 import { CERTS, ORIGINS } from '@/lib/options'
-import { GIFT_RECIPIENTS, giftPackageFor, giftPackageName, isGiftProduct, type GiftRecipientId } from '@/lib/shared'
+import { GIFT_CATEGORY, GIFT_RECIPIENTS, giftPackageFor, giftPackageName, isGiftProduct, type GiftRecipientId } from '@/lib/shared'
 import type { CertId, Origin } from '@/lib/types'
 import { createProductAction, deleteProductAction, updateProductAction } from './actions'
 
@@ -33,6 +33,7 @@ export type ProductFormValue = {
   homemade: boolean
   featured: boolean
   signature: boolean
+  giftBasket: boolean
   short: string
   description: string
   originNote: string
@@ -61,6 +62,7 @@ export const EMPTY_PRODUCT: ProductFormValue = {
   homemade: false,
   featured: false,
   signature: false,
+  giftBasket: false,
   short: '',
   description: '',
   originNote: '',
@@ -109,6 +111,8 @@ export function ProductForm({
   // Chỉ hiện ô liên quan tới nhóm đang chọn: OCOP cho Thực dưỡng / Nhà Ngọc An, "Nhà Ngọc An làm" cho nhóm Nhà Ngọc An
   const showOcop = v.category === 'thuc-duong' || v.category === 'nha-ngoc-an'
   const showHomemade = v.category === 'nha-ngoc-an'
+  // Hàng Quà tặng luôn có nâng cấp quà; nhóm khác (vd. giỏ quà Tết thực dưỡng) bật tay
+  const showGiftBasket = !!v.category && v.category !== GIFT_CATEGORY && !v.alsoIn.some((m) => m.category === GIFT_CATEGORY)
   const payload = () => ({
     ...v,
     ocopCertified: showOcop && v.ocopCertified,
@@ -117,6 +121,7 @@ export function ProductForm({
     certs: v.certs.filter((c) => certOptions.some((o) => o.value === c)),
     certSample: certOptions.length && v.category === 'thuc-duong' ? v.certSample : false,
     recipients: isGift ? v.recipients : [],
+    giftBasket: showGiftBasket && v.giftBasket,
   })
 
   const submit = (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -307,6 +312,14 @@ export function ProductForm({
             <Switch checked={v.active} onChange={(x) => set('active', x)} label="Hiện trên web" description="Tắt để tạm ẩn, không mất dữ liệu." />
             <Switch checked={v.featured} onChange={(x) => set('featured', x)} label="Nổi bật ở trang chủ" />
             <Switch checked={v.signature} onChange={(x) => set('signature', x)} label="Sản phẩm đặc trưng" />
+            {showGiftBasket && (
+              <Switch
+                checked={v.giftBasket}
+                onChange={(x) => set('giftBasket', x)}
+                label="Là giỏ/hộp quà"
+                description="Bật để trang sản phẩm hiện khung “Nâng cấp quà tặng”. Hàng Quà tặng luôn có sẵn."
+              />
+            )}
             <Switch checked={v.needsRealPhoto} onChange={(x) => set('needsRealPhoto', x)} label="Cần ảnh thật" description="Đánh dấu để nhớ thay ảnh minh họa." />
             <TextField label="Slug (đường dẫn)" value={v.slug} onValue={(x) => set('slug', x)} placeholder="tự tạo từ tên" hint="Đổi slug làm link cũ hết hiệu lực." error={errors.slug} />
           </div>

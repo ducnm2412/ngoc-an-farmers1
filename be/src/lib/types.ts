@@ -102,6 +102,7 @@ export type ProductDoc = {
   homemade: boolean
   featured: boolean
   signature: boolean
+  giftBasket?: boolean
   short: string
   description: string
   originNote?: string

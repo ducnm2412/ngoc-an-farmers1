@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 import { useCatalog } from '@/components/providers/CatalogProvider'
 import type { Product } from '@/types'
-import { giftAddonsTotal, isGiftProduct, normalizeGiftAddons, type GiftAddonPick } from '@/config/giftAddons'
+import { giftAddonsTotal, hasGiftAddons, normalizeGiftAddons, type GiftAddonPick } from '@/config/giftAddons'
 
 /**
  * Giỏ hàng lưu localStorage, an toàn SSR: server snapshot luôn là giỏ rỗng,
@@ -92,8 +92,8 @@ export function useCart() {
       lines.flatMap((l) => {
         const product = getProductBySlug(l.slug)
         if (!product) return []
-        // Sản phẩm không còn thuộc Quà tặng → bỏ lựa chọn nâng cấp
-        const addons = isGiftProduct(product) ? normalizeGiftAddons(l.addons) : []
+        // Sản phẩm không còn có nâng cấp quà → bỏ lựa chọn nâng cấp
+        const addons = hasGiftAddons(product) ? normalizeGiftAddons(l.addons) : []
         const unitPrice = (product.price ?? 0) + giftAddonsTotal(addons)
         return [{ ...l, key: lineKey(l.slug, addons), product, addons, unitPrice, lineTotal: unitPrice * l.qty }]
       }),

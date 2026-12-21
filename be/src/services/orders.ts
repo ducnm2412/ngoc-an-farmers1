@@ -3,7 +3,7 @@ import { collections } from '@/lib/db'
 import { AppError, notFound } from '@/lib/errors'
 import { assertCan, can, type Actor } from '@/lib/auth/permissions'
 import { isFinalStatus, ORDER_NEXT } from '@/lib/options'
-import { checkDeliveryTime, isGiftProduct, priceGiftAddons, vnDateKey, type GiftAddonPick, type PricedGiftAddon } from '@/lib/shared'
+import { checkDeliveryTime, hasGiftAddons, priceGiftAddons, vnDateKey, type GiftAddonPick, type PricedGiftAddon } from '@/lib/shared'
 import type { OrderChannel, OrderDoc, OrderItem, OrderStatus } from '@/lib/types'
 import { deliverySchema, manualOrderSchema, statusSchema, webOrderSchema } from '@/schemas/order'
 import { optionalText } from '@/schemas/common'
@@ -32,7 +32,7 @@ async function priceItems(lines: { slug: string; qty: number; addons?: { id: str
     // Nâng cấp quà tặng (14.14): chỉ cho sản phẩm thuộc Quà tặng; phụ thu tính lại từ bảng ở server
     let addons: PricedGiftAddon[] | undefined
     if (l.addons?.length) {
-      if (!isGiftProduct(p)) throw new AppError(`"${p.name}" không có tùy chọn nâng cấp quà tặng.`, 400)
+      if (!hasGiftAddons(p)) throw new AppError(`"${p.name}" không có tùy chọn nâng cấp quà tặng.`, 400)
       addons = priceGiftAddons(l.addons as GiftAddonPick[])
     }
     const perUnit = p.price + (addons ?? []).reduce((s, a) => s + a.total, 0)
