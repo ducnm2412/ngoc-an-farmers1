@@ -47,6 +47,7 @@ export default function ProductCard({
           alt=""
           fill
           sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
+          quality={90}
           className="zoom-soft object-cover"
           style={imageCropStyle(p)}
         />

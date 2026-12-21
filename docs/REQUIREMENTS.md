@@ -435,6 +435,7 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 21/12/2026 | Dev | Sidebar lọc `/san-pham`: đánh số 1–6 trước tên 6 nhóm sản phẩm (khách yêu cầu), theo đúng thứ tự mục 5; nhóm con và "Tất cả" không đánh số; khối lọc **Dịp tặng / lễ** và **Khoảng giá** thu gọn sẵn, bấm tiêu đề mới mở (đang lọc theo khối đó thì mở sẵn); nhãn **HOT** ở sidebar thu gọn thành nhãn nhỏ nâng lên cuối tên, tên nhóm con giữ 1 dòng (nhóm con cỡ 14px như thiết kế, cột lọc lg rộng 20rem) |
 | 21/12/2026 | Dev | Trang chi tiết sản phẩm (máy tính) gọn lại theo góp ý khách: ảnh và cột thông tin chia đều (xl: 0.9/1.1), tiêu đề 36px, các dòng thông số tiêu đề + nội dung cùng 1 hàng; mobile giữ nguyên |
 | 21/12/2026 | Dev | Sửa lỗi chuyển trang bị cuộn lệch (vào Giới thiệu nhảy xuống khối Quy trình; Sản phẩm, Liên hệ cũng lệch): `scroll-padding-top` = đúng `--header-h` (bỏ +1rem khiến Next.js coi đầu trang bị header che), khoảng hở 1rem khi nhảy tới #id chuyển sang `scroll-margin-top` |
+| 21/12/2026 | Dev | Ảnh sản phẩm rõ nét (khách yêu cầu): 58 ảnh khách gửi hẹp hơn 800px (nhỏ nhất ~263px) được làm nét bằng AI phóng to ×4 của Cloudinary (`e_upscale`, khách chấp nhận AI có thể vẽ sai chữ nhỏ trên nhãn) – `be/src/seed/upscale-small-images.ts` (`npm run upscale:anh-nho`, có `--undo`), ảnh gốc giữ nguyên trên Cloudinary; ảnh thẻ sản phẩm và trang chi tiết nén chất lượng 90 (`images.qualities`). TODO(xac-nhan): xin khách ảnh gốc rõ hơn cho các món này để thay dần |
 
 ---
 

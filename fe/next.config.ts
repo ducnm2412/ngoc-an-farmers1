@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   // Hosting cPanel (Passenger): gói chạy độc lập, không cần node_modules trên hosting – deploy/pack-cpanel.mjs đặt NEXT_OUTPUT=standalone. Vercel không đổi.
   ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   images: {
+    // 90: ảnh sản phẩm (thẻ + trang chi tiết) nén nhẹ hơn cho rõ nét (khách yêu cầu 21/12/2026); còn lại mặc định 75
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com", pathname: cloud ? `/${cloud}/image/upload/**` : "/**" },
       ...(cmsUrl

@@ -147,6 +147,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                     fill
                     preload
                     sizes="(min-width: 1024px) 46vw, 100vw"
+                    quality={90}
                     className="object-cover"
                     style={imageCropStyle(p)}
                   />
@@ -166,7 +167,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                   <div className="grid content-start gap-3 lg:gap-4">
                     {extraImages.map((src, i) => (
                       <div key={src} className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-cream">
-                        <Image src={src} alt={`${p.name} – ảnh minh họa ${i + 2}`} fill sizes="(min-width: 1024px) 16vw, 25vw" className="object-cover" />
+                        <Image src={src} alt={`${p.name} – ảnh minh họa ${i + 2}`} fill sizes="(min-width: 1024px) 16vw, 25vw" quality={90} className="object-cover" />
                       </div>
                     ))}
                   </div>
