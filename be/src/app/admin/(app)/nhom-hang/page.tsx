@@ -41,7 +41,7 @@ export default async function CategoriesPage() {
                       slug={c.slug}
                       name={c.name}
                       order={c.order}
-                      initial={{ name: c.name, hint: c.hint, slogan: c.slogan, icon: c.icon, image: c.image, note: c.note ?? '' }}
+                      initial={{ name: c.name, hint: c.hint, slogan: c.slogan, icon: c.icon, image: c.image, note: c.note ?? '', hot: !!c.hot }}
                     />
                   </span>
                   <span className="text-sm text-muted">{c.hint}</span>

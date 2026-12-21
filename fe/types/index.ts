@@ -19,7 +19,6 @@ export type SubcategoryId =
   | 'trong-nuoc'
   | 'nhap-khau'
   // Quà tặng, mâm lễ: loại quà (khách chốt 21/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts)
-  | 'qua-thuc-duong'
   | 'qua-hoa-bo'
   | 'qua-lang-hoa'
   | 'qua-mam-dang-le'
@@ -84,6 +83,8 @@ export type Category = {
   subs?: Subcategory[]
   /** Ghi chú bán hàng của nhóm: hiện ở /san-pham khi lọc nhóm này và trong phần mô tả trang chi tiết sản phẩm */
   note?: string
+  /** Nhãn HOT cạnh tên nhóm (vd. Sản phẩm thực dưỡng – nhận gói quà, khách yêu cầu 21/12/2026) */
+  hot?: boolean
 }
 
 export type Occasion = {

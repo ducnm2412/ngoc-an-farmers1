@@ -54,6 +54,8 @@ export type CategoryDoc = {
   icon: CategoryIcon
   image: string
   note?: string
+  /** Nhãn HOT cạnh tên nhóm trên web (vd. Sản phẩm thực dưỡng, khách yêu cầu 21/12/2026) */
+  hot?: boolean
   order: number
   updatedAt: Date
 }

@@ -15,8 +15,6 @@ const word = (w: string) => `(?<!\\p{L})${w}(?!\\p{L})`
 const re = (...parts: string[]) => new RegExp(parts.join('|'), 'u')
 
 const SOLEMN_OCCASIONS = new Set(['cung-le', 'dam-gio'])
-const NUTRITION_RE = re('nông sản', word('mứt'), word('sấy'), 'mật ong', word('trà'), word('hạt'), word('yến'), word('sâm'), 'thực dưỡng', 'đặc sản')
-const FLOWER_FRUIT_RE = re('trái cây', word('hoa'))
 const BOUQUET_RE = re(word('bó'))
 
 export type GiftTypeMatch = { sub: GiftTypeSlug; rule: string }
@@ -26,7 +24,6 @@ export function classifyGiftType(p: GiftLike): GiftTypeMatch {
   const occ = p.occasions ?? []
   if (name.includes('mâm')) return { sub: 'qua-mam-dang-le', rule: 'tên có "mâm"' }
   if (occ.length && occ.every((o) => SOLEMN_OCCASIONS.has(o))) return { sub: 'qua-mam-dang-le', rule: 'chỉ dịp cúng lễ/đám giỗ' }
-  if (NUTRITION_RE.test(name) && !FLOWER_FRUIT_RE.test(name)) return { sub: 'qua-thuc-duong', rule: 'tên thực dưỡng' }
   if (BOUQUET_RE.test(name)) return { sub: 'qua-hoa-bo', rule: 'tên có "bó"' }
   // Giỏ, tháp, lẵng, hộp hoa / trái cây cắm hoa (21/12/2026)
   return { sub: 'qua-lang-hoa', rule: 'mặc định' }

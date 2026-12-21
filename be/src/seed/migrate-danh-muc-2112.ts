@@ -20,7 +20,7 @@ const log = (m: string) => console.info(`[danh-muc-2112] ${m}`)
 const CATEGORY_SET: Record<string, { name?: string; hint?: string; note?: string }> = {
   'hoa-tuoi': { hint: 'Hoa tươi bán theo bó chưa gói – sắp có', note: 'Sắp có: Ngọc An sẽ bán hoa tươi theo bó chưa gói' },
   'trai-cay-tuoi': { note: 'Trái cây tươi bán theo kg' },
-  [GIFT_CATEGORY]: { name: 'Quà tặng, mâm lễ', hint: 'Gói quà thực dưỡng, hoa bó, lẵng hoa, mâm lễ' },
+  [GIFT_CATEGORY]: { name: 'Quà tặng, mâm lễ', hint: 'Hoa bó, lẵng hoa, mâm lễ' },
 }
 
 try {

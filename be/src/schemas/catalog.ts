@@ -12,6 +12,8 @@ export const categorySchema = z.object({
   icon: z.enum(values(CATEGORY_ICONS), { error: 'Chọn biểu tượng' }),
   image: objectIdString.or(z.literal('')).refine((v) => v !== '', 'Vui lòng chọn ảnh nhóm'),
   note: optionalText(600),
+  /** Nhãn HOT cạnh tên nhóm trên web */
+  hot: z.boolean().default(false),
 })
 
 export const subcategorySchema = z.object({

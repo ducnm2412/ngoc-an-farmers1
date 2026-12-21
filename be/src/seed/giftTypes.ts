@@ -2,17 +2,17 @@ import { ObjectId, type Filter } from 'mongodb'
 import { collections } from '@/lib/db'
 import { revalidateFe } from '@/lib/revalidate'
 import { classifyGiftType, suggestRecipients } from '@/lib/giftClassify'
-import { GIFT_CATEGORY, GIFT_TYPES, giftPackageFor, isGiftProduct, type GiftRecipientId } from '@/lib/shared'
+import { GIFT_CATEGORY, GIFT_FOOD_CATEGORY, GIFT_TYPES, giftPackageFor, isGiftProduct, type GiftRecipientId } from '@/lib/shared'
 import type { ProductDoc } from '@/lib/types'
 
 /**
  * Đưa nhóm Quà tặng về mô hình 3 trục: loại quà = nhóm con, gói = trường `goi` theo giá,
  * dành tặng = `recipients`. Chạy lại nhiều lần vẫn an toàn (lần sau không đổi gì). Bộ loại quà hiện hành: 21/12/2026.
- * 1. Tạo/cập nhật 4 nhóm con loại quà (GIFT_TYPES: tên, thứ tự, cờ HOT; không nhóm cha).
+ * 1. Tạo/cập nhật 3 nhóm con loại quà (GIFT_TYPES: tên, thứ tự, cờ HOT; không nhóm cha).
  * 2. Sản phẩm nhóm chính Quà tặng: nhóm con theo classifyGiftType (đã là loại quà mới thì giữ), `goi` theo giá,
  *    `recipients` theo gợi ý (không ghi đè danh sách đã có).
- * 3. Mọi sản phẩm thực dưỡng: thêm nhóm phụ Quà tặng › Gói quà thực dưỡng nếu chưa có; cây xanh và dụng cụ trồng
- *    (dung-cu-trong-cay): gỡ khỏi Quà tặng (21/12); sản phẩm khác đã có nhóm phụ Quà tặng: loại quà cũ → loại mới. Đặt `goi`.
+ * 3. Sản phẩm thực dưỡng, cây xanh và dụng cụ trồng: gỡ khỏi Quà tặng (21/12; thực dưỡng vẫn có `goi` – isGiftProduct);
+ *    sản phẩm khác đã có nhóm phụ Quà tặng: loại quà cũ → loại mới. Đặt `goi`.
  * 4. Xóa nhóm con cũ của Quà tặng (4 gói + mọi nhóm con không còn dùng) – chỉ khi không sản phẩm nào còn tham chiếu.
  * 5. apply: báo fe làm mới catalog.
  */
@@ -55,12 +55,11 @@ function planProduct(p: ProductDoc): Plan {
       recipients = s.length ? s : undefined
     } else rule += '; giữ người nhận đã có'
   } else {
-    const fallback = p.category === 'thuc-duong' ? 'qua-thuc-duong' : classifyGiftType(p).sub
+    const fallback = classifyGiftType(p).sub
     const i = alsoIn.findIndex((m) => m.category === GIFT_CATEGORY)
     oldSub = i < 0 ? '(chưa ở Quà tặng)' : `alsoIn:${alsoIn[i].sub ?? ''}`
-    const mustBeGift = p.category === 'thuc-duong'
-    // Cây xanh, dụng cụ trồng không còn thuộc Quà tặng (khách chốt 21/12/2026)
-    const neverGift = p.category === 'dung-cu-trong-cay'
+    // Cây xanh, dụng cụ trồng, thực dưỡng không còn thuộc Quà tặng (khách chốt 21/12/2026; thực dưỡng: HOT trên nhóm)
+    const neverGift = p.category === 'dung-cu-trong-cay' || p.category === GIFT_FOOD_CATEGORY
     if (i >= 0 && neverGift) {
       alsoIn = alsoIn.filter((m) => m.category !== GIFT_CATEGORY)
       rule = 'gỡ khỏi Quà tặng'
@@ -69,9 +68,6 @@ function planProduct(p: ProductDoc): Plan {
         alsoIn[i] = { category: GIFT_CATEGORY, sub: fallback }
         rule = `nhóm phụ: ${fallback}`
       } else rule = 'nhóm phụ: giữ loại quà đã chọn'
-    } else if (mustBeGift) {
-      alsoIn = [...alsoIn, { category: GIFT_CATEGORY, sub: fallback }]
-      rule = `thêm nhóm phụ ${fallback}`
     } else rule = 'không thuộc Quà tặng'
     const j = alsoIn.findIndex((m) => m.category === GIFT_CATEGORY)
     newSub = j < 0 ? '' : `alsoIn:${alsoIn[j].sub ?? ''}`

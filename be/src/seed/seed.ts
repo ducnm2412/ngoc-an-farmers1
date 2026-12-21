@@ -11,7 +11,7 @@ import { GIFT_CATEGORY } from '@/lib/shared'
 
 type Img = { src: string; alt: string }
 type SeedData = {
-  categories: { slug: string; name: string; hint: string; slogan: SloganKey; icon: CategoryIcon; note?: string; order: number; image: Img }[]
+  categories: { slug: string; name: string; hint: string; slogan: SloganKey; icon: CategoryIcon; note?: string; hot?: boolean; order: number; image: Img }[]
   subcategories: { slug: string; name: string; category: string; parent?: string; order: number; hot?: boolean }[]
   occasions: { slug: string; label: string; note: string; solemn: boolean; order: number }[]
   products: (Record<string, unknown> & { slug: string; images: Img[] })[]
@@ -49,7 +49,7 @@ export async function runSeed(opts: { dataFile: string; publicDir: string; log?:
     const { slug, ...rest } = c
     await categories.updateOne(
       { slug },
-      { $set: { ...rest, image: await media(c.image), updatedAt: now }, $setOnInsert: { _id: new ObjectId() } },
+      { $set: { ...rest, image: await media(c.image), updatedAt: now }, $setOnInsert: { _id: new ObjectId() }, ...(rest.hot ? {} : { $unset: { hot: '' } }) },
       { upsert: true },
     )
   }

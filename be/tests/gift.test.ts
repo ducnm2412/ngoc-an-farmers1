@@ -17,7 +17,7 @@ beforeEach(async () => {
   ;({ imageId } = await seedBasics())
 })
 
-/** 4 nhóm con loại quà như sau khi chạy migrate:loai-qua */
+/** 3 nhóm con loại quà như sau khi chạy migrate:loai-qua */
 async function seedGiftTypes() {
   const { subcategories } = await collections()
   await subcategories.insertMany(
@@ -72,13 +72,13 @@ describe('Quà tặng: dành tặng (recipients)', () => {
 
   it('API công khai trả goi, recipients (khi có), parent và cờ HOT của nhóm con', async () => {
     await seedGiftTypes()
-    await updateSubcategory(ADMIN, 'qua-mam-dang-le', { name: 'Mâm lễ', order: 4, parent: 'qua-lang-hoa' })
+    await updateSubcategory(ADMIN, 'qua-mam-dang-le', { name: 'Mâm lễ', order: 3, parent: 'qua-lang-hoa' })
+    await updateSubcategory(ADMIN, 'qua-hoa-bo', { name: 'Hoa bó', order: 1, hot: true })
     await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ quà', category: 'qua-tang', sub: 'qua-lang-hoa', price: 650000, recipients: ['nguoi-than'] }))
     const cat = await publicCatalog()
     const gifts = cat.categories.find((c) => c.id === 'qua-tang')
     expect(gifts?.subs).toEqual([
-      { id: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', hot: true },
-      { id: 'qua-hoa-bo', name: 'Hoa bó' },
+      { id: 'qua-hoa-bo', name: 'Hoa bó', hot: true },
       { id: 'qua-lang-hoa', name: 'Lẵng hoa' },
       { id: 'qua-mam-dang-le', name: 'Mâm lễ', parent: 'qua-lang-hoa' },
     ])
@@ -115,15 +115,13 @@ describe('Nhóm con cha (1 cấp)', () => {
 
   it('lọc sản phẩm theo nhóm con gồm cả sản phẩm ở nhóm con bên dưới (nhóm chính và nhóm phụ)', async () => {
     await seedGiftTypes()
-    await updateSubcategory(ADMIN, 'qua-mam-dang-le', { name: 'Mâm lễ', order: 4, parent: 'qua-lang-hoa' })
+    await updateSubcategory(ADMIN, 'qua-mam-dang-le', { name: 'Mâm lễ', order: 3, parent: 'qua-lang-hoa' })
     await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ trái cây', category: 'qua-tang', sub: 'qua-lang-hoa' }))
     await createProduct(ADMIN, productInput(imageId, { name: 'Mâm ngũ quả', category: 'qua-tang', sub: 'qua-mam-dang-le' }))
     await createProduct(ADMIN, productInput(imageId, { name: 'Mâm hoa', category: 'hoa-tuoi', alsoIn: [{ category: 'qua-tang', sub: 'qua-mam-dang-le' }] }))
-    await createProduct(ADMIN, productInput(imageId, { name: 'Trà sen', category: 'qua-tang', sub: 'qua-thuc-duong' }))
     const names = async (sub: string) => (await listProducts({ sub })).items.map((p) => p.name).sort()
     expect(await names('qua-lang-hoa')).toEqual(['Giỏ trái cây', 'Mâm hoa', 'Mâm ngũ quả'])
     expect(await names('qua-mam-dang-le')).toEqual(['Mâm hoa', 'Mâm ngũ quả'])
-    expect(await names('qua-thuc-duong')).toEqual(['Trà sen'])
   })
 })
 
@@ -132,17 +130,13 @@ describe('Gợi ý loại quà và người nhận', () => {
     expect(classifyGiftType({ name: 'Mâm ngũ quả Bình An', occasions: ['sinh-nhat'] }).sub).toBe('qua-mam-dang-le')
     expect(classifyGiftType({ name: 'Giỏ lễ Thành Kính', occasions: ['cung-le', 'dam-gio'] }).sub).toBe('qua-mam-dang-le')
     expect(classifyGiftType({ name: 'Giỏ lễ', occasions: ['cung-le', 'sinh-nhat'] }).sub).toBe('qua-lang-hoa')
-    expect(classifyGiftType({ name: 'Hộp quà Nông Sản Việt', occasions: [] }).sub).toBe('qua-thuc-duong')
-    expect(classifyGiftType({ name: 'Set mật ong rừng', occasions: [] }).sub).toBe('qua-thuc-duong')
-    expect(classifyGiftType({ name: 'Trà sen Tây Hồ', occasions: [] }).sub).toBe('qua-thuc-duong')
+    // Không còn loại quà thực dưỡng (21/12/2026): hộp quà đồ ăn về mặc định Lẵng hoa, quản trị sửa lại được
+    expect(classifyGiftType({ name: 'Hộp quà Nông Sản Việt', occasions: [] }).sub).toBe('qua-lang-hoa')
     expect(classifyGiftType({ name: 'Hộp quà trái cây Nơ Đỏ', occasions: [] }).sub).toBe('qua-lang-hoa')
     expect(classifyGiftType({ name: 'Hộp quà hoa và hạt', occasions: [] }).sub).toBe('qua-lang-hoa')
     expect(classifyGiftType({ name: 'Bó hồng đỏ', occasions: [] }).sub).toBe('qua-hoa-bo')
     // "bóng" không phải "bó"
     expect(classifyGiftType({ name: 'Giỏ hoa bóng bay', occasions: [] }).sub).toBe('qua-lang-hoa')
-    // "khoai" không bị coi là "hoa"
-    expect(classifyGiftType({ name: 'Hộp quà khoai lang sấy', occasions: [] }).sub).toBe('qua-thuc-duong')
-    expect(classifyGiftType({ name: 'HỘP QUÀ YẾN SÀO', occasions: [] }).sub).toBe('qua-thuc-duong')
     // Chữ dạng dấu tách rời (NFD) vẫn nhận ra
     expect(classifyGiftType({ name: 'Mâm lễ'.normalize('NFD'), occasions: [] }).sub).toBe('qua-mam-dang-le')
     expect(classifyGiftType({ name: 'Giỏ trái cây quà biếu', occasions: ['chuc-mung'] })).toEqual({ sub: 'qua-lang-hoa', rule: 'mặc định' })
@@ -201,7 +195,7 @@ describe('migrate:loai-qua', () => {
   it('mặc định chạy thử: không ghi gì, vẫn có báo cáo', async () => {
     const c = await seedOld()
     const r = await migrateGiftTypes()
-    expect(r).toMatchObject({ apply: false, subcategoriesUpserted: 4, products: 6, changed: 6, removedSubcategories: ['goi-tieu-chuan', 'goi-pho-thong', 'goi-cao-cap', 'goi-vip'] })
+    expect(r).toMatchObject({ apply: false, subcategoriesUpserted: 3, products: 6, changed: 6, removedSubcategories: ['goi-tieu-chuan', 'goi-pho-thong', 'goi-cao-cap', 'goi-vip'] })
     expect((await c.products.findOne({ slug: 'mam' }))?.sub).toBe('goi-pho-thong')
     expect(await c.subcategories.countDocuments({ category: 'qua-tang' })).toBe(4)
     expect(await c.subcategories.findOne({ slug: 'qua-mam-dang-le' })).toBeNull()
@@ -218,15 +212,16 @@ describe('migrate:loai-qua', () => {
   it('--apply: chuyển nhóm con, tính gói, gợi ý người nhận, thêm nhóm phụ, gỡ cây xanh, xóa gói cũ; chạy lại không đổi gì', async () => {
     const c = await seedOld()
     const r = await migrateGiftTypes({ apply: true })
-    expect(r).toMatchObject({ changed: 6, subcategoriesUpserted: 4 })
+    expect(r).toMatchObject({ changed: 6, subcategoriesUpserted: 3 })
     const get = (slug: string) => c.products.findOne({ slug })
     expect(await get('mam')).toMatchObject({ sub: 'qua-mam-dang-le', goi: 'goi-pho-thong' })
     expect((await get('mam'))?.recipients).toBeUndefined()
     expect(await get('gio')).toMatchObject({ sub: 'qua-lang-hoa', goi: 'goi-tieu-chuan', recipients: ['ban-be', 'nguoi-than'] })
     const hop = await get('hop')
-    expect(hop).toMatchObject({ sub: 'qua-thuc-duong', recipients: ['doi-tac'] })
+    expect(hop).toMatchObject({ sub: 'qua-lang-hoa', recipients: ['doi-tac'] })
     expect(hop?.goi).toBeUndefined()
-    expect(await get('tra')).toMatchObject({ alsoIn: [{ category: 'qua-tang', sub: 'qua-thuc-duong' }], goi: 'goi-tieu-chuan' })
+    // Thực dưỡng không nằm trong Quà tặng nhưng vẫn có gói theo giá (21/12/2026)
+    expect(await get('tra')).toMatchObject({ alsoIn: [], goi: 'goi-tieu-chuan' })
     // Cây xanh không còn thuộc Quà tặng (21/12/2026)
     const cay = await get('cay')
     expect(cay).toMatchObject({ sub: 'cay-xanh', alsoIn: [] })
@@ -234,7 +229,6 @@ describe('migrate:loai-qua', () => {
     expect(await get('hoa')).toMatchObject({ alsoIn: [{ category: 'qua-tang', sub: 'qua-hoa-bo' }], goi: 'goi-tieu-chuan' })
     expect((await get('chau'))?.alsoIn).toEqual([])
     expect((await c.subcategories.find({ category: 'qua-tang' }).sort({ order: 1 }).toArray()).map((s) => [s.slug, s.name, s.hot])).toEqual([
-      ['qua-thuc-duong', 'Gói quà thực dưỡng', true],
       ['qua-hoa-bo', 'Hoa bó', undefined],
       ['qua-lang-hoa', 'Lẵng hoa', undefined],
       ['qua-mam-dang-le', 'Mâm lễ', undefined],
@@ -245,9 +239,9 @@ describe('migrate:loai-qua', () => {
   it('giữ loại quà quản trị đã chọn; dừng nếu nhóm con cũ còn bị dùng', async () => {
     const c = await seedOld()
     await migrateGiftTypes({ apply: true })
-    await c.products.updateOne({ slug: 'gio' }, { $set: { sub: 'qua-thuc-duong' } })
+    await c.products.updateOne({ slug: 'gio' }, { $set: { sub: 'qua-hoa-bo' } })
     expect(await migrateGiftTypes({ apply: true })).toMatchObject({ changed: 0 })
-    expect((await c.products.findOne({ slug: 'gio' }))?.sub).toBe('qua-thuc-duong')
+    expect((await c.products.findOne({ slug: 'gio' }))?.sub).toBe('qua-hoa-bo')
 
     // Nhóm con lạ của Quà tặng được một sản phẩm nhóm khác dùng làm nhóm con chính → không xóa được
     await c.subcategories.insertOne({ _id: new ObjectId(), slug: 'qua-la', name: 'Lạ', category: 'qua-tang', order: 9, updatedAt: new Date() })

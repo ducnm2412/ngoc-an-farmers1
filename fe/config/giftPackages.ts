@@ -1,5 +1,5 @@
 import { formatPrice } from '@/lib/format'
-import type { GiftPackageId, Product, SubcategoryId } from '@/types'
+import type { CategoryId, GiftPackageId, Product, SubcategoryId } from '@/types'
 
 export type { GiftPackageId }
 
@@ -15,9 +15,12 @@ export const GIFT_CATEGORY = 'qua-tang'
 /** Loại quà thờ cúng: giao diện tiết chế như dịp cúng lễ (.solemn, .btn-earth – REQUIREMENTS 9.2) */
 export const GIFT_SOLEMN_SUB: SubcategoryId = 'qua-mam-dang-le'
 
-/** Sản phẩm thuộc Quà tặng (nhóm chính hoặc nhóm phụ alsoIn) */
+/** Nhóm Sản phẩm thực dưỡng: nhận gói quà từ mọi món (HOT trên nhóm, 21/12/2026) – giữ khớp be/src/lib/shared.ts GIFT_FOOD_CATEGORY */
+export const GIFT_FOOD_CATEGORY: CategoryId = 'thuc-duong'
+
+/** Sản phẩm làm quà được (gói theo giá, nâng cấp quà): Quà tặng (nhóm chính hoặc nhóm phụ alsoIn) hoặc nhóm Thực dưỡng */
 export const isGiftProduct = (p: Pick<Product, 'category' | 'alsoIn'>) =>
-  p.category === GIFT_CATEGORY || !!p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
+  p.category === GIFT_CATEGORY || p.category === GIFT_FOOD_CATEGORY || !!p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
 
 /** Khoảng giá trị đơn: từ `from` (gồm) đến dưới `to` (không gồm); không có `to` = trở lên */
 export type PriceBand = { from: number; to?: number }

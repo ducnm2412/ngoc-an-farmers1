@@ -27,12 +27,11 @@ export async function updateCategory(actor: Actor, slug: string, input: unknown)
   const data = parse(categorySchema, input)
   await assertMediaExist([data.image], 'image')
   const { categories } = await collections()
-  // Ghi chú trống → xóa trường; không để `note` vừa trong $set vừa trong $unset (MongoDB báo xung đột)
-  const { note, ...rest } = data
-  const r = await categories.updateOne(
-    { slug },
-    note ? { $set: { ...rest, note, updatedAt: new Date() } } : { $set: { ...rest, updatedAt: new Date() }, $unset: { note: '' } },
-  )
+  // Ghi chú trống / bỏ HOT → xóa trường; không để 1 trường vừa trong $set vừa trong $unset (MongoDB báo xung đột)
+  const { note, hot, ...rest } = data
+  const set = { ...rest, updatedAt: new Date(), ...(note ? { note } : {}), ...(hot ? { hot: true } : {}) }
+  const unset = { ...(note ? {} : { note: '' as const }), ...(hot ? {} : { hot: '' as const }) }
+  const r = await categories.updateOne({ slug }, { $set: set, $unset: unset })
   if (!r.matchedCount) throw notFound('Nhóm hàng')
   await revalidateFe('catalog', 'home-hero')
 }

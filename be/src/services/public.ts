@@ -31,7 +31,7 @@ export async function publicCatalog() {
   return {
     categories: cats.map((c) => {
       const s = subs.filter((x) => x.category === c.slug).map((x) => strip({ id: x.slug, name: x.name, parent: x.parent, hot: x.hot || undefined }))
-      return strip({ id: c.slug, name: c.name, hint: c.hint, slogan: c.slogan, image: url(c.image) ?? '', icon: c.icon, note: c.note, subs: s })
+      return strip({ id: c.slug, name: c.name, hint: c.hint, slogan: c.slogan, image: url(c.image) ?? '', icon: c.icon, note: c.note, hot: c.hot || undefined, subs: s })
     }),
     occasions: occs.map((o) => strip({ id: o.slug, label: o.label, note: o.note, solemn: o.solemn })),
     products: prods.flatMap((p) => {

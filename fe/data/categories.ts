@@ -38,6 +38,8 @@ const baseCategories: Category[] = [
     slogan: 'ocop',
     image: '/images/photos/nutrition.webp',
     icon: 'nutrition',
+    // HOT: khách nhận gói quà từ mọi món thực dưỡng (21/12/2026, thay nhóm con Gói quà thực dưỡng của Quà tặng)
+    hot: true,
     // 7 nhóm con, thứ tự khách chốt 16/12/2026 ("Sản phẩm khác" = món ngoài 6 nhóm kia); món chứng nhận không gắn nhóm con
     subs: [
       { id: 'hai-san-an-lien', name: 'Hải sản ăn liền' },
@@ -52,14 +54,13 @@ const baseCategories: Category[] = [
   {
     id: 'qua-tang',
     name: 'Quà tặng, mâm lễ',
-    hint: 'Gói quà thực dưỡng, hoa bó, lẵng hoa, mâm lễ',
+    hint: 'Hoa bó, lẵng hoa, mâm lễ',
     slogan: 'leNghi',
     image: '/images/photos/mam-ngu-qua.webp',
     icon: 'gifts',
     // Loại quà, đúng 4 nhóm con (khách chốt 21/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts),
     // người nhận là `recipients` (config/giftRecipients.ts). Thực dưỡng vào Gói quà thực dưỡng qua alsoIn (data/products.ts).
     subs: [
-      { id: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', hot: true },
       { id: 'qua-hoa-bo', name: 'Hoa bó' },
       { id: 'qua-lang-hoa', name: 'Lẵng hoa' },
       { id: 'qua-mam-dang-le', name: 'Mâm lễ' },

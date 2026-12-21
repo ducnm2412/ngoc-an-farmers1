@@ -198,6 +198,7 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
       return {
         key: c.id,
         label: `${i + 1}. ${c.name}`,
+        hot: c.hot,
         next: withCategory(f, c.id),
         active: f.nhom === c.id && !f.loai,
         defaultOpen: f.nhom === c.id,

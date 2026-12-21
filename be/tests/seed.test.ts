@@ -20,9 +20,10 @@ describe('Seed dữ liệu ban đầu', () => {
 
     const catalog = await publicCatalog()
     expect(catalog.products).toHaveLength(68)
-    // Quà tặng, mâm lễ: đúng 4 loại quà (21/12/2026), Gói quà thực dưỡng gắn HOT; Hoa tươi chưa có sản phẩm
+    // Quà tặng, mâm lễ: đúng 3 loại quà (21/12/2026); nhãn HOT trên nhóm Sản phẩm thực dưỡng; Hoa tươi chưa có sản phẩm
+    expect(catalog.categories.find((x) => x.id === 'thuc-duong')?.hot).toBe(true)
+    expect(catalog.categories.filter((x) => x.hot).map((x) => x.id)).toEqual(['thuc-duong'])
     expect(catalog.categories.find((x) => x.id === 'qua-tang')?.subs).toEqual([
-      { id: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', hot: true },
       { id: 'qua-hoa-bo', name: 'Hoa bó' },
       { id: 'qua-lang-hoa', name: 'Lẵng hoa' },
       { id: 'qua-mam-dang-le', name: 'Mâm lễ' },
@@ -30,7 +31,7 @@ describe('Seed dữ liệu ban đầu', () => {
     expect(catalog.products.some((p) => p.category === 'hoa-tuoi')).toBe(false)
     expect(catalog.products.filter((p) => p.category === 'trai-cay-tuoi').every((p) => p.unit === 'kg')).toBe(true)
     expect(catalog.products.filter((p) => p.category === 'qua-tang').every((p) => p.goi && p.sub?.startsWith('qua-'))).toBe(true)
-    expect(catalog.products.filter((p) => p.category === 'thuc-duong').every((p) => (p.price === null || p.goi) && p.alsoIn?.some((m) => m.sub === 'qua-thuc-duong'))).toBe(true)
+    expect(catalog.products.filter((p) => p.category === 'thuc-duong').every((p) => (p.price === null || p.goi) && !p.alsoIn?.some((m) => m.category === 'qua-tang'))).toBe(true)
     const hero = (await publicContent('home-hero')) as { cat: string; image: string }[]
     expect(hero.length).toBeGreaterThan(0)
     expect(hero[0].image).toMatch(/^http:\/\/localhost:3001\/media\//)

@@ -11,6 +11,7 @@ import { cx } from '@/lib/format'
 import BrandIcon from '@/components/common/BrandIcon'
 import { IconCart, IconChevronDown, IconClose, IconMenu, IconPhone, IconSearch, IconZalo } from '@/components/common/Icons'
 import SearchBox from '@/components/common/SearchBox'
+import HotTag from '@/components/common/HotTag'
 import { categoryHref } from '@/lib/productFilters'
 
 const isActive = (pathname: string, href: string) =>
@@ -117,6 +118,7 @@ export default function Header() {
                   <span className="block text-[0.9rem] font-semibold leading-snug text-earth-deep">
                     <span className="mr-1.5 text-terracotta-deep">{String(i + 1).padStart(2, '0')}</span>
                     {c.name}
+                    {c.hot && <HotTag sup />}
                   </span>
                   <span className="block truncate text-[0.875rem] text-muted">{c.hint}</span>
                 </span>
@@ -278,7 +280,10 @@ export default function Header() {
                   className="card flex h-full items-center gap-2.5 p-2.5 text-[0.875rem] font-semibold leading-snug text-earth-deep"
                 >
                   <BrandIcon icon={c.icon} className="h-9 w-9 shrink-0" />
-                  {c.name}
+                  <span>
+                    {c.name}
+                    {c.hot && <HotTag sup />}
+                  </span>
                 </Link>
               </li>
             ))}

@@ -90,6 +90,16 @@ describe('Danh mục', () => {
     expect((await categories.findOne({ slug: 'hoa-tuoi' }))?.note).toBeUndefined()
   })
 
+  it('nhóm hàng: bật/tắt nhãn HOT, API công khai chỉ trả hot khi bật', async () => {
+    const base = { name: 'Hoa tươi', hint: 'gợi ý', slogan: 'yeuThuong', icon: 'flowers', image: imageId }
+    await updateCategory(STAFF, 'hoa-tuoi', { ...base, hot: true })
+    expect((await publicCatalog()).categories[0]).toMatchObject({ id: 'hoa-tuoi', hot: true })
+    await updateCategory(STAFF, 'hoa-tuoi', { ...base, hot: false })
+    const { categories } = await collections()
+    expect((await categories.findOne({ slug: 'hoa-tuoi' }))?.hot).toBeUndefined()
+    expect((await publicCatalog()).categories[0]).not.toHaveProperty('hot')
+  })
+
   it('nhóm con, dịp: chỉ quản trị viên; không xóa khi còn sản phẩm dùng', async () => {
     await expect(createSubcategory(STAFF, { name: 'Hồng bó', category: 'hoa-tuoi', order: 2 })).rejects.toMatchObject({ status: 403 })
     expect(await createSubcategory(ADMIN, { name: 'Hồng bó', category: 'hoa-tuoi', order: 2 })).toBe('hong-bo')

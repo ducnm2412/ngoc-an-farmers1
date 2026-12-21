@@ -44,11 +44,12 @@ const data = {
     slogan: c.slogan,
     icon: c.icon,
     note: c.note,
+    hot: c.hot,
     order: i + 1,
     image: img(CATEGORY_IMAGE[c.id], `Ảnh nhóm ${c.name}`),
   })),
   subcategories: categories.flatMap((c) =>
-    (c.subs ?? []).map((s, i) => ({ slug: s.id, name: s.name, category: c.id, parent: s.parent, order: i + 1 })),
+    (c.subs ?? []).map((s, i) => ({ slug: s.id, name: s.name, category: c.id, parent: s.parent, order: i + 1, hot: s.hot })),
   ),
   occasions: occasions.map((o, i) => ({ slug: o.id, label: o.label, note: o.note, solemn: !!o.solemn, order: i + 1 })),
   products: products.map((p, i) => {

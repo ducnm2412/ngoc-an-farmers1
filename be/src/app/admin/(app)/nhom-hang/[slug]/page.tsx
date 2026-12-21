@@ -23,7 +23,7 @@ export default async function EditCategoryPage({ params }: PageProps<'/admin/nho
       <CategoryForm
         key={c.updatedAt.toISOString()}
         slug={c.slug}
-        initial={{ name: c.name, hint: c.hint, slogan: c.slogan, icon: c.icon, image: c.image, note: c.note ?? '' }}
+        initial={{ name: c.name, hint: c.hint, slogan: c.slogan, icon: c.icon, image: c.image, note: c.note ?? '', hot: !!c.hot }}
       />
     </>
   )

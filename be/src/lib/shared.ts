@@ -97,19 +97,25 @@ export const giftPackageFor = (price: number | null | undefined): GiftPackageSlu
 
 export const giftPackageName = (slug: string | undefined) => GIFT_PACKAGE_TIERS.find((t) => t.slug === slug)?.name
 
-/** Sản phẩm thuộc Quà tặng: nhóm chính hoặc nhóm phụ (alsoIn) */
+/**
+ * Nhóm Sản phẩm thực dưỡng: khách nhận gói quà từ mọi món trong nhóm (nhãn HOT trên nhóm). Từ 21/12/2026 các món này
+ * KHÔNG còn nằm trong Quà tặng nhưng vẫn có gói theo giá (`goi`) và nâng cấp quà tặng như hàng quà tặng.
+ */
+export const GIFT_FOOD_CATEGORY = 'thuc-duong'
+
+/** Sản phẩm làm quà được (gói theo giá, nâng cấp quà): Quà tặng (nhóm chính hoặc nhóm phụ alsoIn) hoặc nhóm Thực dưỡng */
 export const isGiftProduct = (p: { category: string; alsoIn?: readonly { category: string }[] | null }) =>
-  p.category === GIFT_CATEGORY || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
+  p.category === GIFT_CATEGORY || p.category === GIFT_FOOD_CATEGORY || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
 
 /**
- * Loại quà = nhóm con của "Quà tặng, mâm lễ" (khách chốt 21/12/2026, REQUIREMENTS mục 5): đúng 4 nhóm con, thứ tự này.
+ * Loại quà = nhóm con của "Quà tặng, mâm lễ" (khách chốt 21/12/2026, REQUIREMENTS mục 5): đúng 3 nhóm con, thứ tự này
+ * (bỏ Gói quà thực dưỡng 21/12: nhãn HOT chuyển lên nhóm Sản phẩm thực dưỡng).
  * Mâm lễ giữ slug cũ qua-mam-dang-le (link cũ vẫn chạy). Dùng cho seed + migrate:loai-qua / migrate:danh-muc-2112.
  */
 export const GIFT_TYPES = [
-  { slug: 'qua-thuc-duong', name: 'Gói quà thực dưỡng', order: 1, hot: true },
-  { slug: 'qua-hoa-bo', name: 'Hoa bó', order: 2 },
-  { slug: 'qua-lang-hoa', name: 'Lẵng hoa', order: 3 },
-  { slug: 'qua-mam-dang-le', name: 'Mâm lễ', order: 4 },
+  { slug: 'qua-hoa-bo', name: 'Hoa bó', order: 1, hot: false },
+  { slug: 'qua-lang-hoa', name: 'Lẵng hoa', order: 2, hot: false },
+  { slug: 'qua-mam-dang-le', name: 'Mâm lễ', order: 3, hot: false },
 ] as const satisfies readonly { slug: string; name: string; order: number; parent?: string; hot?: boolean }[]
 export type GiftTypeSlug = (typeof GIFT_TYPES)[number]['slug']
 

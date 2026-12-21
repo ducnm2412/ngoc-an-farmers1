@@ -10,7 +10,7 @@ import { CATEGORY_ICONS, SLOGANS } from '@/lib/options'
 import type { CategoryIcon, SloganKey } from '@/lib/types'
 import { updateCategoryAction } from '../actions'
 
-export type CategoryValue = { name: string; hint: string; slogan: SloganKey | ''; icon: CategoryIcon | ''; image: string; note: string }
+export type CategoryValue = { name: string; hint: string; slogan: SloganKey | ''; icon: CategoryIcon | ''; image: string; note: string; hot: boolean }
 
 type Value = CategoryValue
 
@@ -66,6 +66,10 @@ export function CategoryForm({
             <ImagePicker label="Ảnh nhóm" value={v.image ? [v.image] : []} onChange={(ids) => set('image', ids[0] ?? '')} error={errors.image} />
           </div>
           <TextAreaField className="sm:col-span-2" label="Ghi chú" rows={3} maxLength={600} value={v.note} onValue={(x) => set('note', x)} error={errors.note} />
+          <label className="flex min-h-10 items-center gap-2 text-sm sm:col-span-2">
+            <input type="checkbox" checked={v.hot} onChange={(e) => set('hot', e.target.checked)} className="size-4 accent-earth" />
+            Gắn nhãn HOT cạnh tên nhóm trên web
+          </label>
         </div>
       </Wrap>
       <div className={inDialog ? 'flex flex-wrap items-center justify-end gap-3 border-t border-line px-5 py-3' : 'flex items-center gap-3'}>
