@@ -68,7 +68,7 @@ function ProductDetailSkeleton() {
     <section className="bg-ivory" aria-busy="true" aria-label="Đang tải sản phẩm">
       <div className="container-x pb-14 pt-6 lg:pb-20 lg:pt-8">
         <div className="mb-6 h-5 w-64 max-w-full animate-pulse motion-reduce:animate-none rounded-full bg-cream lg:mb-8" />
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-14">
           <div className="aspect-square animate-pulse motion-reduce:animate-none rounded-[var(--radius-card)] border border-line bg-cream lg:rounded-[1.5rem]" />
           <div className="space-y-4 lg:pt-2">
             <div className="h-11 w-4/5 animate-pulse motion-reduce:animate-none rounded-xl bg-cream" />
@@ -136,7 +136,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
           </nav>
 
           <GiftAddonsProvider>
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-14">
             {/* Ảnh: ảnh chính lớn; có thêm ảnh thì xếp cột ảnh phụ bên cạnh (bố cục theo mẫu khách gửi) */}
             <div className="hero-in">
               <div className={extraImages.length ? 'grid grid-cols-[3fr_1fr] gap-3 lg:gap-4' : undefined}>
@@ -146,7 +146,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                     alt={`${p.name} – ảnh minh họa`}
                     fill
                     preload
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 46vw, 100vw"
                     className="object-cover"
                     style={imageCropStyle(p)}
                   />
@@ -176,7 +176,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
 
             {/* Thông tin: tiêu đề → mô tả → các dòng thông số có đường kẻ → giá → mua */}
             <div className="hero-in lg:pt-2" style={{ '--d': '120ms' } as CSSProperties}>
-              <h1 className="text-[2rem] font-semibold leading-[1.12] sm:text-[2.5rem] lg:text-[2.75rem]">{nb(p.name)}</h1>
+              <h1 className="text-[2rem] font-semibold leading-[1.12] sm:text-[2.5rem] lg:text-[2.25rem]">{nb(p.name)}</h1>
               <p className="mt-4 max-w-[38rem] leading-relaxed text-ink/90">{nb(p.description)}</p>
               {/* Ghi chú bán hàng của nhóm (data/categories.ts) */}
               {cat.note && <p className="mt-3 max-w-[38rem] font-medium leading-relaxed text-earth-deep">{nb(cat.note)}.</p>}
@@ -352,9 +352,10 @@ function ZaloButton({ className, children }: { className?: string; children: Rea
 /** Dòng thông số: nhãn đậm + nội dung, ngăn bằng đường kẻ (theo mẫu) */
 function SpecRow({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="py-3.5">
+    // Máy tính: tiêu đề và nội dung cùng 1 hàng (gọn chiều cao, khách góp ý 21/12); mobile xếp chồng
+    <div className="py-3.5 lg:grid lg:grid-cols-[10rem_1fr] lg:gap-4 lg:py-2.5">
       <dt className="text-[0.9375rem] font-semibold text-earth-deep">{title}</dt>
-      <dd className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{children}</dd>
+      <dd className="mt-1 text-[0.9375rem] leading-relaxed text-muted lg:mt-0">{children}</dd>
     </div>
   )
 }

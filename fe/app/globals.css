@@ -41,7 +41,14 @@
     --header-h: 6.75rem;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    /* Đúng bằng chiều cao khối dính, KHÔNG cộng thêm: khi chuyển trang, Next.js chỉ giữ nguyên đầu trang nếu
+       mép trên trang mới ≥ scroll-padding-top; cộng 1rem thì trang (nằm sát dưới header) bị coi là bị che
+       → Next tự cuộn lệch xuống giữa trang (lỗi 21/12: vào Giới thiệu nhảy tới khối Quy trình).
+       Khoảng hở 1rem khi nhảy tới #id chuyển sang scroll-margin-top bên dưới (Next không xét giá trị này). */
+    scroll-padding-top: var(--header-h);
+  }
+  [id] {
+    scroll-margin-top: 1rem;
   }
   @media (min-width: 64rem) {
     html {
