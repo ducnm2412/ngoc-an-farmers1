@@ -11,7 +11,7 @@ import { cx } from '@/lib/format'
 import BrandIcon from '@/components/common/BrandIcon'
 import { IconCart, IconChevronDown, IconClose, IconMenu, IconPhone, IconSearch, IconZalo } from '@/components/common/Icons'
 import SearchBox from '@/components/common/SearchBox'
-import HotTag from '@/components/common/HotTag'
+import { HotRibbon } from '@/components/common/HotTag'
 import { categoryHref } from '@/lib/productFilters'
 
 const isActive = (pathname: string, href: string) =>
@@ -109,8 +109,9 @@ export default function Header() {
               <Link
                 key={c.id}
                 href={categoryHref(c.id)}
-                className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-cream"
+                className="relative flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-cream"
               >
+                {c.hot && <HotRibbon />}
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cream p-1.5">
                   <BrandIcon icon={c.icon} className="h-full w-full" />
                 </span>
@@ -118,7 +119,7 @@ export default function Header() {
                   <span className="block text-[0.9rem] font-semibold leading-snug text-earth-deep">
                     <span className="mr-1.5 text-terracotta-deep">{String(i + 1).padStart(2, '0')}</span>
                     {c.name}
-                    {c.hot && <HotTag sup />}
+                    {c.hot && <span className="sr-only"> (HOT)</span>}
                   </span>
                   <span className="block truncate text-[0.875rem] text-muted">{c.hint}</span>
                 </span>
@@ -277,12 +278,13 @@ export default function Header() {
               <li key={c.id}>
                 <Link
                   href={categoryHref(c.id)}
-                  className="card flex h-full items-center gap-2.5 p-2.5 text-[0.875rem] font-semibold leading-snug text-earth-deep"
+                  className="card relative flex h-full items-center gap-2.5 p-2.5 text-[0.875rem] font-semibold leading-snug text-earth-deep"
                 >
+                  {c.hot && <HotRibbon />}
                   <BrandIcon icon={c.icon} className="h-9 w-9 shrink-0" />
                   <span>
                     {c.name}
-                    {c.hot && <HotTag sup />}
+                    {c.hot && <span className="sr-only"> (HOT)</span>}
                   </span>
                 </Link>
               </li>

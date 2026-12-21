@@ -9,7 +9,7 @@ import { GIFT_CATEGORY, GIFT_PACKAGES } from '@/config/giftPackages'
 import { GIFT_RECIPIENTS, GIFT_RECIPIENT_SUB } from '@/config/giftRecipients'
 import { cx } from '@/lib/format'
 import { IconChevronDown } from '@/components/common/Icons'
-import HotTag from '@/components/common/HotTag'
+import HotTag, { HotRibbon } from '@/components/common/HotTag'
 
 /** Dịp là ngày lễ cố định trong năm: nhãn dạng ngày/tháng ("20/11", "8/3", "14/2") */
 const isHolidayOccasion = (o: { label: string }) => /^\d{1,2}\/\d{1,2}$/.test(o.label.trim())
@@ -28,6 +28,8 @@ type Option = {
   groupOnly?: boolean
   /** Nhóm con làm nổi: nhãn HOT cạnh tên */
   hot?: boolean
+  /** Nhóm làm nổi (Category.hot): ruy băng HOT vắt góc */
+  ribbon?: boolean
 }
 
 /** Khối lọc thu gọn được: <details> chạy cả khi chưa hydrate, không cần JS */
@@ -68,16 +70,19 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
       onClick={onSelect}
       aria-current={o.active ? 'true' : undefined}
       className={cx(
-        'flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg pl-2 transition-colors duration-300 ease-[var(--ease-nature)]',
+        'relative flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg transition-colors duration-300 ease-[var(--ease-nature)]',
         // Nhóm con nhỏ hơn 1 nấc (trước đây 2 lớp cỡ chữ cùng gắn → nhóm con vẫn 15px)
         o.nested ? 'text-[0.875rem]' : 'text-[0.9375rem]',
+        // Nhóm HOT: thẻ nhẹ (viền cam đất) để chữ thụt vào nhường chỗ ruy băng trông có chủ ý
+        o.ribbon ? 'pl-10 ring-1 ring-terracotta-deep/30' : 'pl-2',
         // Có số lượng: cột số rộng 44px sát mép phải, thẳng tâm với nút mũi tên của dòng có nhóm con
         trailing ? 'pr-0' : 'pr-2',
         o.active ? 'bg-sand-soft font-semibold text-earth-deep' : 'text-earth-deep hover:bg-cream',
       )}
     >
       {/* Mục đang chọn: nền cát nhạt + chữ đậm (không chỉ dựa vào màu) */}
-      {o.hot ? <HotLabel label={o.label} /> : <span className="flex-1">{o.label}</span>}
+      {o.ribbon && <HotRibbon />}
+      {o.hot ? <HotLabel label={o.label} /> : <span className="flex-1">{o.label}{o.ribbon && <span className="sr-only"> (HOT)</span>}</span>}
       {trailing}
     </Link>
   )
@@ -198,7 +203,7 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
       return {
         key: c.id,
         label: `${i + 1}. ${c.name}`,
-        hot: c.hot,
+        ribbon: c.hot,
         next: withCategory(f, c.id),
         active: f.nhom === c.id && !f.loai,
         defaultOpen: f.nhom === c.id,
