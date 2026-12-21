@@ -73,8 +73,8 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
         'relative flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg transition-colors duration-300 ease-[var(--ease-nature)]',
         // Nhóm con nhỏ hơn 1 nấc (trước đây 2 lớp cỡ chữ cùng gắn → nhóm con vẫn 15px)
         o.nested ? 'text-[0.875rem]' : 'text-[0.9375rem]',
-        // Nhóm HOT: thẻ nhẹ (viền cam đất) để chữ thụt vào nhường chỗ ruy băng trông có chủ ý
-        o.ribbon ? 'pl-10 ring-1 ring-terracotta-deep/30' : 'pl-2',
+        // Nhóm HOT: thẻ nhẹ (viền cam đất), ruy băng ở góc trên bên phải
+        'pl-2', o.ribbon && 'ring-1 ring-terracotta-deep/30',
         // Có số lượng: cột số rộng 44px sát mép phải, thẳng tâm với nút mũi tên của dòng có nhóm con
         trailing ? 'pr-0' : 'pr-2',
         o.active ? 'bg-sand-soft font-semibold text-earth-deep' : 'text-earth-deep hover:bg-cream',

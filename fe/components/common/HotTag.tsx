@@ -22,11 +22,11 @@ export default function HotTag({ className = '', sup = false }: { className?: st
  */
 export function HotRibbon({ className = '' }: { className?: string }) {
   return (
-    <span aria-hidden className={`pointer-events-none absolute -left-1.5 -top-1.5 z-10 size-14 overflow-hidden ${className}`}>
-      {/* Hai đầu gập: nằm dưới dải, lộ ra ở mép trên và mép trái */}
-      <span className="absolute right-0 top-0 size-1.5 bg-earth-deep" />
-      <span className="absolute bottom-0 left-0 size-1.5 bg-earth-deep" />
-      <span className="absolute left-[-1.375rem] top-[0.875rem] flex w-[5.5rem] -rotate-45 justify-center bg-terracotta-deep py-[3px] text-[0.75rem] font-bold leading-none tracking-wider text-white shadow-[0_2px_4px_rgb(0_0_0/0.18)]">
+    <span aria-hidden className={`pointer-events-none absolute -right-1 -top-1 z-10 size-10 overflow-hidden ${className}`}>
+      {/* Hai đầu gập: nằm dưới dải, lộ ra ở mép trên và mép phải */}
+      <span className="absolute left-0 top-0 size-1 bg-earth-deep" />
+      <span className="absolute bottom-0 right-0 size-1 bg-earth-deep" />
+      <span className="absolute right-[-0.625rem] top-[0.8125rem] flex w-[3.75rem] rotate-45 justify-center bg-terracotta-deep py-[2px] text-[0.625rem] font-bold leading-none tracking-wider text-white shadow-[0_2px_4px_rgb(0_0_0/0.18)]">
         HOT
       </span>
     </span>
